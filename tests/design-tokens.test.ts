@@ -18,7 +18,7 @@ describe('Design System Tokens', () => {
   const css = readFileSync(resolve(process.cwd(), 'src/styles/tokens.css'), 'utf8');
 
   it('includes Hallmark stamp on line 1 and all 5 brand hexes', () => {
-    expect(css.split('\n')[0]).toMatch(/^\/\* hallmark:/);
+    expect(css.split('\n')[0]).toMatch(/^\/\* Hallmark:/);
     for (const hex of ['#480902', '#937B25', '#E6D1A4', '#E1A93C', '#B54B11']) {
       expect(css.toUpperCase()).toContain(hex);
     }
