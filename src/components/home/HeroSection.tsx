@@ -1,7 +1,8 @@
 import React from 'react';
+import Image from 'next/image';
 import { HOME_CONTENT } from '@/content/home';
-import { HeroOrganicFrame } from '@/components/svg/OrganicShapes';
-import { TactileLinkButton } from '@/components/motion/MotionPrimitives';
+import { HeroOrganicFrame, SubtleBlobAccent } from '@/components/svg/OrganicShapes';
+import { CalmReveal, TactileLinkButton } from '@/components/motion/MotionPrimitives';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 import type { SiteSettings } from '@/sanity/queries';
 
@@ -9,10 +10,34 @@ export function HeroSection({ settings }: { settings: SiteSettings }) {
   const whatsapp = buildWhatsAppHref(settings.whatsappNumber, settings.whatsappPrefill);
 
   return (
-    <section className="py-12 md:py-16 lg:py-20">
-      <div className="editorial-container grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
-        <div className="min-w-0">
-          <h1 className="text-4xl font-medium leading-[1.12] sm:text-5xl lg:text-[3.5rem]">
+    <section className="relative overflow-hidden py-10 md:py-16 lg:py-20">
+      <SubtleBlobAccent className="pointer-events-none absolute -left-24 -top-16 h-80 w-80 opacity-80" />
+
+      <div className="editorial-container relative grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+        <CalmReveal y={14} className="min-w-0">
+          <div className="mb-5 flex flex-wrap items-center gap-2.5 text-sm font-medium">
+            <span
+              className="inline-flex items-center rounded-full px-3.5 py-1"
+              style={{
+                backgroundColor: 'var(--color-parchment)',
+                color: 'var(--color-oxblood)',
+              }}
+            >
+              Çankaya, Ankara &amp; Online
+            </span>
+            <span
+              className="inline-flex items-center rounded-full border px-3.5 py-1"
+              style={{
+                borderColor: 'var(--color-olive)',
+                color: 'var(--accent-olive-text)',
+                backgroundColor: 'var(--surface-card)',
+              }}
+            >
+              BDT Yönelimli Yetişkin Psikoterapi
+            </span>
+          </div>
+
+          <h1 className="text-4xl font-medium leading-[1.1] sm:text-5xl lg:text-[3.6rem]">
             {HOME_CONTENT.hero.headline}
           </h1>
 
@@ -30,42 +55,33 @@ export function HeroSection({ settings }: { settings: SiteSettings }) {
             <TactileLinkButton
               href={whatsapp.href}
               external={whatsapp.isExternal}
-              variant="secondary"
+              variant="ochre"
             >
               {HOME_CONTENT.hero.secondaryCta}
             </TactileLinkButton>
           </div>
-        </div>
+        </CalmReveal>
 
-        <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-          <HeroOrganicFrame className="pointer-events-none absolute -inset-4 h-[calc(100%+2rem)] w-[calc(100%+2rem)]" />
+        <CalmReveal delay={0.1} y={18} className="relative mx-auto w-full max-w-md lg:max-w-none">
+          <HeroOrganicFrame className="pointer-events-none absolute -inset-5 h-[calc(100%+2.5rem)] w-[calc(100%+2.5rem)]" />
           <div
-            className="relative flex aspect-[4/5] w-full flex-col items-center justify-center rounded-2xl border p-8 text-center"
+            className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border-2"
             style={{
+              borderColor: 'var(--surface-card)',
+              boxShadow: 'var(--shadow-elevated)',
               backgroundColor: 'var(--surface-subtle)',
-              borderColor: 'var(--border-subtle)',
-              boxShadow: 'var(--shadow-subtle)',
             }}
           >
-            <div
-              className="flex h-16 w-16 items-center justify-center rounded-full border text-xl"
-              style={{
-                borderColor: 'var(--border-strong)',
-                color: 'var(--text-heading)',
-                fontFamily: 'var(--font-display), Georgia, serif',
-              }}
-              aria-hidden="true"
-            >
-              NA
-            </div>
-            <p className="mt-5 text-sm font-semibold" style={{ color: 'var(--text-heading)' }}>
-              {HOME_CONTENT.hero.portraitPlaceholderTitle}
-            </p>
-            <p className="mt-2 max-w-xs text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              {HOME_CONTENT.hero.portraitPlaceholderNote}
-            </p>
+            <Image
+              src="/images/portre.jpeg"
+              alt="Klinik Psikolog Nisa Aygün portre fotoğrafı"
+              fill
+              priority
+              sizes="(max-width: 1024px) 92vw, 44vw"
+              className="object-cover object-top"
+            />
           </div>
-        </div>
+        </CalmReveal>
       </div>
     </section>
   );

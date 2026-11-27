@@ -1,7 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
+import { SocialLinks } from './SocialLinks';
 
-export function SiteFooter() {
+interface SiteFooterProps {
+  instagramUrl?: string | null;
+  linkedinUrl?: string | null;
+}
+
+export function SiteFooter({ instagramUrl, linkedinUrl }: SiteFooterProps = {}) {
   const year = new Date().getFullYear();
 
   return (
@@ -24,35 +30,53 @@ export function SiteFooter() {
                 color: 'var(--text-on-dark)',
               }}
             >
-              Klinik Psikolog Nisa Aygün
+              Klinik Psikolog Nisanur Aygün
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed" style={{ color: 'var(--text-on-dark-muted)' }}>
-              Yetişkin bireysel psikoterapi. Ankara yüz yüze ve Türkiye geneli online görüşmeler.
+              BDT yönelimli yetişkin bireysel psikoterapi. Çankaya, Ankara yüz yüze ve Türkiye
+              geneli online görüşmeler.
             </p>
+            <div className="mt-5">
+              <SocialLinks
+                instagramUrl={instagramUrl}
+                linkedinUrl={linkedinUrl}
+                tone="dark"
+              />
+            </div>
           </div>
 
           <div className="md:col-span-3">
             <p className="text-sm font-semibold" style={{ color: 'var(--color-ochre)' }}>
               Sayfalar
             </p>
-            <ul className="mt-3 space-y-2 text-sm">
+            <ul className="mt-3 space-y-1 text-sm">
               <li>
-                <Link href="/hakkimda" className="hover:underline" style={{ color: 'var(--text-on-dark)' }}>
+                <Link href="/hakkimda" className="inline-flex min-h-[40px] items-center hover:underline" style={{ color: 'var(--text-on-dark)' }}>
                   Hakkımda
                 </Link>
               </li>
               <li>
-                <Link href="/calisma-alanlari" className="hover:underline" style={{ color: 'var(--text-on-dark)' }}>
+                <Link href="/calisma-alanlari" className="inline-flex min-h-[40px] items-center hover:underline" style={{ color: 'var(--text-on-dark)' }}>
                   Çalışma Alanları
                 </Link>
               </li>
               <li>
-                <Link href="/yazilar" className="hover:underline" style={{ color: 'var(--text-on-dark)' }}>
-                  Yazılar
+                <Link href="/cankaya-bdt-terapisi" className="inline-flex min-h-[40px] items-center hover:underline" style={{ color: 'var(--text-on-dark)' }}>
+                  Çankaya BDT Terapisi
                 </Link>
               </li>
               <li>
-                <Link href="/iletisim" className="hover:underline" style={{ color: 'var(--text-on-dark)' }}>
+                <Link href="/online-psikoterapi" className="inline-flex min-h-[40px] items-center hover:underline" style={{ color: 'var(--text-on-dark)' }}>
+                  Online Psikoterapi
+                </Link>
+              </li>
+              <li>
+                <Link href="/yazilar" className="inline-flex min-h-[40px] items-center hover:underline" style={{ color: 'var(--text-on-dark)' }}>
+                  Blog
+                </Link>
+              </li>
+              <li>
+                <Link href="/iletisim" className="inline-flex min-h-[40px] items-center hover:underline" style={{ color: 'var(--text-on-dark)' }}>
                   İletişim
                 </Link>
               </li>
@@ -65,7 +89,7 @@ export function SiteFooter() {
             </p>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <Link href="/gizlilik-ve-kvkk" className="hover:underline" style={{ color: 'var(--text-on-dark)' }}>
+                <Link href="/gizlilik-ve-kvkk" className="inline-flex min-h-[40px] items-center hover:underline" style={{ color: 'var(--text-on-dark)' }}>
                   KVKK ve Gizlilik Aydınlatma Metni
                 </Link>
               </li>
@@ -83,7 +107,7 @@ export function SiteFooter() {
             color: 'var(--text-on-dark-muted)',
           }}
         >
-          <p>© {year} Klinik Psikolog Nisa Aygün. Tüm hakları saklıdır.</p>
+          <p>© {year} Klinik Psikolog Nisanur Aygün. Tüm hakları saklıdır.</p>
           <p>nisaaygun.com</p>
         </div>
       </div>

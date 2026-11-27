@@ -6,6 +6,8 @@ out/
 .env.*.local
 .vercel/
 .hallmark/
+.superpowers/
+galeri/
 coverage/
 *.tsbuildinfo
 next-env.d.ts

@@ -47,3 +47,16 @@ Yeni bir alan adı satın almanıza gerek yoktur; `send.nisaaygun.com` mevcut al
 
 ### İleride Vercel Pro'ya Geçiş
 Siteden aktif danışan akışı başladığında Vercel panelinde **Settings → Billing** ekranından tek tıkla **Pro** plana geçebilirsiniz. Kod, alan adı, DNS veya Sanity tarafında hiçbir değişiklik gerekmez ve kesinti yaşanmaz.
+
+---
+
+## 4. Google Search Console ve Çerezsiz Analitik (KVKK Dostu)
+
+1. **Google Search Console:**
+   - [search.google.com/search-console](https://search.google.com/search-console) üzerinden `https://nisaaygun.com` mülkünü ekleyin.
+   - **HTML etiketi** doğrulama yöntemindeki `content="..."` kodunu kopyalayıp Vercel ortam değişkenlerine `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` olarak ekleyin (veya Google Workspace DNS üzerinden doğrudan TXT kaydıyla doğrulayın).
+   - Doğrulama sonrası **Site Haritaları (Sitemaps)** bölümüne `https://nisaaygun.com/sitemap.xml` adresini gönderin.
+2. **Vercel Analytics (Çerezsiz Ziyaretçi & Dönüşüm Ölçümü):**
+   - Vercel projenizde **Analytics → Enable** butonuna tıklamanız yeterlidir; `@vercel/analytics` koda entegredir.
+   - Çerez kullanmaz, kişisel veri (PII) toplamaz ve yalnızca anonim sayfa görüntülemeleri ile `whatsapp_click` / `contact_form_submitted` (görüşme tercihi bazında) dönüşüm sayılarını gösterir.
+

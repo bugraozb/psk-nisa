@@ -4,8 +4,23 @@ import React from 'react';
 import { usePathname } from 'next/navigation';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
+import { FloatingWhatsAppButton } from './FloatingWhatsAppButton';
 
-export function SiteShell({ children }: { children: React.ReactNode }) {
+interface SiteShellProps {
+  children: React.ReactNode;
+  instagramUrl?: string | null;
+  linkedinUrl?: string | null;
+  whatsappNumber?: string | null;
+  whatsappPrefill?: string | null;
+}
+
+export function SiteShell({
+  children,
+  instagramUrl,
+  linkedinUrl,
+  whatsappNumber,
+  whatsappPrefill,
+}: SiteShellProps) {
   const pathname = usePathname();
   const isStudio = pathname?.startsWith('/studio');
 
@@ -17,7 +32,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     <>
       <SiteHeader />
       <div className="flex-1">{children}</div>
-      <SiteFooter />
+      <SiteFooter instagramUrl={instagramUrl} linkedinUrl={linkedinUrl} />
+      <FloatingWhatsAppButton
+        whatsappNumber={whatsappNumber}
+        whatsappPrefill={whatsappPrefill}
+      />
     </>
   );
 }

@@ -1,7 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import type { BlogPostSummary } from '@/sanity/queries';
-import { CalmReveal } from '@/components/motion/MotionPrimitives';
+import {
+  CalmReveal,
+  StaggerGroup,
+  StaggerItem,
+  TactileCard,
+} from '@/components/motion/MotionPrimitives';
 
 function formatTurkishDate(isoDate: string): string {
   try {
@@ -15,6 +21,8 @@ function formatTurkishDate(isoDate: string): string {
   }
 }
 
+const FALLBACK_COVERS = ['/images/3.jpeg', '/images/4.jpeg', '/images/6.jpeg'];
+
 export function LatestPostsSection({ posts }: { posts: BlogPostSummary[] }) {
   const recent = posts.slice(0, 3);
 
@@ -25,7 +33,7 @@ export function LatestPostsSection({ posts }: { posts: BlogPostSummary[] }) {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="text-3xl font-medium leading-tight md:text-4xl">
-                Yazılar ve notlar
+                Blog
               </h2>
               <p className="mt-3 max-w-xl text-base" style={{ color: 'var(--text-secondary)' }}>
                 Yetişkin psikoterapisi, kaygı ve ilişkiler üzerine güncel değerlendirmeler.
@@ -36,51 +44,89 @@ export function LatestPostsSection({ posts }: { posts: BlogPostSummary[] }) {
               className="inline-flex min-h-[44px] items-center text-sm font-semibold underline underline-offset-4 hover:decoration-2"
               style={{ color: 'var(--accent-primary-hover)' }}
             >
-              Tüm yazıları gör
+              Tüm blog yazıları
             </Link>
           </div>
-
-          <div className="mt-10 divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
-            {recent.map((post) => (
-              <article
-                key={post.slug}
-                className="grid grid-cols-1 gap-4 py-7 md:grid-cols-12 md:items-baseline"
-                style={{ borderColor: 'var(--border-subtle)' }}
-              >
-                <div className="text-sm md:col-span-3" style={{ color: 'var(--text-secondary)' }}>
-                  <time dateTime={post.publishedAt}>{formatTurkishDate(post.publishedAt)}</time>
-                  <p className="mt-1 text-xs">{post.readingTimeMinutes} dk okuma</p>
-                </div>
-
-                <div className="md:col-span-9">
-                  {post.category && (
-                    <p
-                      className="text-xs font-medium"
-                      style={{ color: 'var(--accent-olive-text)' }}
-                    >
-                      {post.category.title}
-                    </p>
-                  )}
-                  <h3 className="mt-1 text-2xl font-medium leading-snug">
-                    <Link
-                      href={`/yazilar/${post.slug}`}
-                      className="transition-colors hover:underline underline-offset-4"
-                      style={{ color: 'var(--text-heading)' }}
-                    >
-                      {post.title}
-                    </Link>
-                  </h3>
-                  <p
-                    className="prose-measure mt-2 text-sm leading-relaxed md:text-base"
-                    style={{ color: 'var(--text-secondary)' }}
-                  >
-                    {post.excerpt}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
         </CalmReveal>
+
+        <StaggerGroup className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-3">
+          {recent.map((post, idx) => {
+            const coverSrc = post.coverImageUrl || FALLBACK_COVERS[idx % FALLBACK_COVERS.length];
+            const coverAlt = post.coverImageAlt || post.title;
+
+            return (
+              <StaggerItem key={post.slug}>
+                <TactileCard
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border"
+                  style={{
+                    backgroundColor: 'var(--surface-card)',
+                    borderColor: 'var(--border-subtle)',
+                    boxShadow: 'var(--shadow-subtle)',
+                  }}
+                >
+                  <Link
+                    href={`/yazilar/${post.slug}`}
+                    className="relative block aspect-[16/10] w-full overflow-hidden"
+                  >
+                    <Image
+                      src={coverSrc}
+                      alt={coverAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                  </Link>
+
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      {post.category && (
+                        <span
+                          className="rounded-full px-2.5 py-1 font-medium"
+                          style={{
+                            backgroundColor: 'var(--color-parchment)',
+                            color: 'var(--color-oxblood)',
+                          }}
+                        >
+                          {post.category.title}
+                        </span>
+                      )}
+                      <span style={{ color: 'var(--text-secondary)' }}>
+                        {post.readingTimeMinutes} dk okuma
+                      </span>
+                    </div>
+
+                    <h3 className="mt-3 text-xl font-medium leading-snug">
+                      <Link
+                        href={`/yazilar/${post.slug}`}
+                        className="hover:underline underline-offset-4"
+                        style={{ color: 'var(--text-heading)' }}
+                      >
+                        {post.title}
+                      </Link>
+                    </h3>
+
+                    <p
+                      className="mt-2.5 flex-1 text-sm leading-relaxed"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
+                      {post.excerpt}
+                    </p>
+
+                    <div
+                      className="mt-5 border-t pt-3.5 text-xs"
+                      style={{
+                        borderColor: 'var(--border-subtle)',
+                        color: 'var(--text-secondary)',
+                      }}
+                    >
+                      <time dateTime={post.publishedAt}>{formatTurkishDate(post.publishedAt)}</time>
+                    </div>
+                  </div>
+                </TactileCard>
+              </StaggerItem>
+            );
+          })}
+        </StaggerGroup>
       </div>
     </section>
   );

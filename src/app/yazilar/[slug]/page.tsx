@@ -3,8 +3,10 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getPostBySlug, getSiteSettings } from '@/sanity/queries';
+import { getPostBySlug, getPosts, getSiteSettings } from '@/sanity/queries';
 import { PortableTextRenderer } from '@/components/blog/PortableTextRenderer';
+import { SharePostButton } from '@/components/blog/SharePostButton';
+import { extractHeadingsFromPortableText } from '@/lib/toc';
 import { buildBlogPostingJsonLd, buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 import { TactileLinkButton } from '@/components/motion/MotionPrimitives';
@@ -54,18 +56,34 @@ export default async function BlogDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [post, settings] = await Promise.all([getPostBySlug(slug), getSiteSettings()]);
+  const [post, settings, allPosts] = await Promise.all([
+    getPostBySlug(slug),
+    getSiteSettings(),
+    getPosts(),
+  ]);
 
   if (!post) {
     notFound();
   }
 
   const whatsapp = buildWhatsAppHref(settings.whatsappNumber, settings.whatsappPrefill);
+  const articleUrl = `https://nisaaygun.com/yazilar/${post.slug}`;
+  const headings = extractHeadingsFromPortableText(post.body);
+
+  const otherPosts = allPosts.filter((p) => p.slug !== post.slug);
+  const sameCategory = otherPosts.filter(
+    (p) => post.category && p.category?.slug === post.category.slug
+  );
+  const relatedPosts = [...sameCategory, ...otherPosts.filter((p) => !sameCategory.includes(p))].slice(
+    0,
+    2
+  );
+
   const articleJsonLd = buildBlogPostingJsonLd(post);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: 'Ana Sayfa', url: 'https://nisaaygun.com' },
-    { name: 'Yazılar', url: 'https://nisaaygun.com/yazilar' },
-    { name: post.title, url: `https://nisaaygun.com/yazilar/${post.slug}` },
+    { name: 'Blog', url: 'https://nisaaygun.com/yazilar' },
+    { name: post.title, url: articleUrl },
   ]);
 
   return (
@@ -83,7 +101,7 @@ export default async function BlogDetailPage({
         <div className="mx-auto max-w-[70ch]">
           <nav aria-label="İçerik yolu" className="text-sm" style={{ color: 'var(--text-secondary)' }}>
             <Link href="/yazilar" className="hover:underline underline-offset-4">
-              Yazılar
+              Blog
             </Link>
             {post.category && (
               <>
@@ -105,19 +123,53 @@ export default async function BlogDetailPage({
           </h1>
 
           <div
-            className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-b pb-6 text-sm"
+            className="mt-5 flex flex-wrap items-center justify-between gap-4 border-b pb-6 text-sm"
             style={{
               borderColor: 'var(--border-subtle)',
               color: 'var(--text-secondary)',
             }}
           >
-            <span>Klinik Psikolog Nisa Aygün</span>
-            <time dateTime={post.publishedAt}>{formatTurkishDate(post.publishedAt)}</time>
-            <span>{post.readingTimeMinutes} dk okuma</span>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+              <span>Klinik Psikolog Nisanur Aygün</span>
+              <time dateTime={post.publishedAt}>{formatTurkishDate(post.publishedAt)}</time>
+              <span>{post.readingTimeMinutes} dk okuma</span>
+            </div>
+            <SharePostButton title={post.title} url={articleUrl} />
           </div>
 
+          {headings.length >= 2 && (
+            <nav
+              aria-label="İçindekiler"
+              className="mt-7 rounded-xl border p-5"
+              style={{
+                backgroundColor: 'var(--surface-subtle)',
+                borderColor: 'var(--border-subtle)',
+              }}
+            >
+              <p className="text-sm font-semibold" style={{ color: 'var(--text-heading)' }}>
+                İçindekiler
+              </p>
+              <ul className="mt-3 space-y-2 text-sm">
+                {headings.map((h) => (
+                  <li key={h.id} className={h.level === 3 ? 'pl-4' : ''}>
+                    <a
+                      href={`#${h.id}`}
+                      className="underline-offset-4 hover:underline"
+                      style={{ color: 'var(--accent-primary-hover)' }}
+                    >
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+
           {post.coverImageUrl && (
-            <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-xl border" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div
+              className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-xl border"
+              style={{ borderColor: 'var(--border-subtle)' }}
+            >
               <Image
                 src={post.coverImageUrl}
                 alt={post.coverImageAlt || post.title}
@@ -140,12 +192,16 @@ export default async function BlogDetailPage({
               borderColor: 'var(--border-subtle)',
             }}
           >
-            <p className="text-lg font-medium" style={{ fontFamily: 'var(--font-display), Georgia, serif', color: 'var(--text-heading)' }}>
-              Klinik Psikolog Nisa Aygün
+            <p
+              className="text-lg font-medium"
+              style={{ fontFamily: 'var(--font-display), Georgia, serif', color: 'var(--text-heading)' }}
+            >
+              Klinik Psikolog Nisanur Aygün
             </p>
             <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Yetişkin bireysel psikoterapi — Ankara yüz yüze ve Türkiye geneli online görüşmeler.
-              İlk değerlendirme seansı planlamak için iletişime geçebilirsiniz.
+              BDT yönelimli yetişkin bireysel psikoterapi — Çankaya, Ankara yüz yüze ve Türkiye
+              geneli online görüşmeler. İlk değerlendirme seansı planlamak için iletişime
+              geçebilirsiniz.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <TactileLinkButton href="/iletisim" variant="primary">
@@ -154,12 +210,46 @@ export default async function BlogDetailPage({
               <TactileLinkButton
                 href={whatsapp.href}
                 external={whatsapp.isExternal}
-                variant="secondary"
+                variant="ochre"
               >
                 WhatsApp&apos;tan Yazın
               </TactileLinkButton>
             </div>
           </aside>
+
+          {relatedPosts.length > 0 && (
+            <section className="mt-14 border-t pt-10" style={{ borderColor: 'var(--border-subtle)' }}>
+              <h2 className="text-2xl font-medium">Benzer yazılar</h2>
+              <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                {relatedPosts.map((related) => (
+                  <Link
+                    key={related.slug}
+                    href={`/yazilar/${related.slug}`}
+                    className="block rounded-xl border p-5 transition-transform duration-150 hover:-translate-y-0.5"
+                    style={{
+                      backgroundColor: 'var(--surface-card)',
+                      borderColor: 'var(--border-subtle)',
+                    }}
+                  >
+                    {related.category && (
+                      <p className="text-xs font-medium" style={{ color: 'var(--accent-olive-text)' }}>
+                        {related.category.title}
+                      </p>
+                    )}
+                    <p
+                      className="mt-1.5 text-lg font-medium leading-snug"
+                      style={{ color: 'var(--text-heading)' }}
+                    >
+                      {related.title}
+                    </p>
+                    <p className="mt-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                      {related.readingTimeMinutes} dk okuma
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       </article>
     </main>

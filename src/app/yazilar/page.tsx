@@ -6,10 +6,15 @@ import { getCategories, getPosts } from '@/sanity/queries';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Yazılar',
+  title: 'Psikoloji ve Psikoterapi Blog Yazıları',
   description:
-    'Klinik Psikolog Nisa Aygün tarafından yetişkin psikoterapisi, kaygı, ilişkiler ve duygu düzenleme üzerine kaleme alınan yazılar.',
+    'Yetişkin psikoterapisi, Bilişsel Davranışçı Terapi (BDT), kaygı, ilişkiler ve duygu düzenleme üzerine klinik psikoloji blog yazıları.',
   alternates: { canonical: '/yazilar' },
+  openGraph: {
+    title: 'Psikoloji ve Psikoterapi Blog Yazıları',
+    description: 'BDT, kaygı, ilişkiler ve yetişkin psikoterapisi üzerine güncel blog yazıları.',
+    url: 'https://nisaaygun.com/yazilar',
+  },
 };
 
 function formatTurkishDate(isoDate: string): string {
@@ -27,29 +32,75 @@ function formatTurkishDate(isoDate: string): string {
 export default async function BlogListPage({
   searchParams,
 }: {
-  searchParams: Promise<{ kategori?: string }>;
+  searchParams: Promise<{ kategori?: string; q?: string }>;
 }) {
-  const { kategori } = await searchParams;
+  const { kategori, q } = await searchParams;
   const activeCategory = kategori?.trim() || undefined;
+  const searchQuery = q?.trim() || '';
 
-  const [categories, posts] = await Promise.all([
+  const [categories, rawPosts] = await Promise.all([
     getCategories(),
     getPosts(activeCategory),
   ]);
 
+  const normalizedQuery = searchQuery.toLocaleLowerCase('tr-TR');
+  const posts = normalizedQuery
+    ? rawPosts.filter((post) => {
+        const haystack = `${post.title} ${post.excerpt} ${post.category?.title ?? ''}`.toLocaleLowerCase('tr-TR');
+        return haystack.includes(normalizedQuery);
+      })
+    : rawPosts;
+
   return (
     <main id="icerik" className="py-14 md:py-20">
       <div className="editorial-container">
-        <div className="max-w-2xl">
-          <h1 className="text-4xl font-medium leading-tight md:text-5xl">Yazılar</h1>
-          <p className="mt-4 text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            Psikoterapi süreci, kaygı, duygu düzenleme ve yetişkin ilişkileri üzerine notlar.
-          </p>
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <h1 className="text-4xl font-medium leading-tight md:text-5xl">Blog</h1>
+            <p className="mt-4 text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              Psikoterapi süreci, BDT, kaygı, duygu düzenleme ve yetişkin ilişkileri üzerine notlar.
+            </p>
+          </div>
+
+          <form
+            action="/yazilar"
+            method="GET"
+            role="search"
+            className="flex w-full max-w-md items-center gap-2"
+          >
+            {activeCategory && <input type="hidden" name="kategori" value={activeCategory} />}
+            <label htmlFor="blog-search-input" className="sr-only">
+              Blog yazılarında ara
+            </label>
+            <input
+              id="blog-search-input"
+              name="q"
+              type="search"
+              defaultValue={searchQuery}
+              placeholder="Yazılarda ara (örn. kaygı, sınır)..."
+              className="min-h-[44px] w-full rounded-lg border px-4 py-2 text-sm"
+              style={{
+                backgroundColor: 'var(--input-bg)',
+                borderColor: 'var(--input-border)',
+                color: 'var(--input-text)',
+              }}
+            />
+            <button
+              type="submit"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold"
+              style={{
+                backgroundColor: 'var(--button-primary-bg)',
+                color: 'var(--button-primary-text)',
+              }}
+            >
+              Ara
+            </button>
+          </form>
         </div>
 
-        <nav aria-label="Yazı kategorileri" className="mt-8 flex flex-wrap gap-2.5">
+        <nav aria-label="Yazı kategorileri" className="mt-8 flex flex-wrap items-center gap-2.5">
           <Link
-            href="/yazilar"
+            href={searchQuery ? `/yazilar?q=${encodeURIComponent(searchQuery)}` : '/yazilar'}
             aria-current={!activeCategory ? 'page' : undefined}
             className="inline-flex min-h-[40px] items-center rounded-md border px-4 py-2 text-sm font-medium transition-opacity hover:opacity-85"
             style={{
@@ -62,10 +113,11 @@ export default async function BlogListPage({
           </Link>
           {categories.map((cat) => {
             const isSelected = activeCategory === cat.slug;
+            const querySuffix = searchQuery ? `&q=${encodeURIComponent(searchQuery)}` : '';
             return (
               <Link
                 key={cat.slug}
-                href={`/yazilar?kategori=${encodeURIComponent(cat.slug)}`}
+                href={`/yazilar?kategori=${encodeURIComponent(cat.slug)}${querySuffix}`}
                 aria-current={isSelected ? 'page' : undefined}
                 className="inline-flex min-h-[40px] items-center rounded-md border px-4 py-2 text-sm font-medium transition-opacity hover:opacity-85"
                 style={{
@@ -78,6 +130,15 @@ export default async function BlogListPage({
               </Link>
             );
           })}
+          {searchQuery && (
+            <Link
+              href={activeCategory ? `/yazilar?kategori=${encodeURIComponent(activeCategory)}` : '/yazilar'}
+              className="ml-1 text-sm font-semibold underline underline-offset-4"
+              style={{ color: 'var(--accent-primary-hover)' }}
+            >
+              Aramayı temizle
+            </Link>
+          )}
         </nav>
 
         {posts.length === 0 ? (
@@ -88,7 +149,11 @@ export default async function BlogListPage({
               borderColor: 'var(--border-subtle)',
             }}
           >
-            <h2 className="text-2xl font-medium">Bu kategoride henüz yazı bulunmuyor.</h2>
+            <h2 className="text-2xl font-medium">
+              {searchQuery
+                ? `“${searchQuery}” için eşleşen yazı bulunamadı.`
+                : 'Bu kategoride henüz yazı bulunmuyor.'}
+            </h2>
             <p className="mt-3 text-base" style={{ color: 'var(--text-secondary)' }}>
               Diğer başlıklardaki yazıları incelemek için tüm yazılar listesine dönebilirsiniz.
             </p>

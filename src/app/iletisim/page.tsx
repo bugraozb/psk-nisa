@@ -1,17 +1,24 @@
 import React from 'react';
+import Image from 'next/image';
 import type { Metadata } from 'next';
 import { getSiteSettings } from '@/sanity/queries';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 import { ContactForm } from '@/components/contact/ContactForm';
-import { TactileLinkButton } from '@/components/motion/MotionPrimitives';
+import { CalmReveal, TactileLinkButton } from '@/components/motion/MotionPrimitives';
+import { SocialLinks } from '@/components/layout/SocialLinks';
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'İletişim',
+  title: 'Ankara Çankaya & Online Psikoterapi İletişim ve Randevu',
   description:
-    'Klinik Psikolog Nisa Aygün ile Ankara yüz yüze veya online yetişkin bireysel psikoterapi ilk değerlendirme seansı için iletişime geçin.',
+    'Ankara Çankaya yüz yüze veya Türkiye geneli online yetişkin bireysel psikoterapi ilk değerlendirme seansı için WhatsApp ve iletişim formu.',
   alternates: { canonical: '/iletisim' },
+  openGraph: {
+    title: 'Ankara Çankaya & Online Psikoterapi İletişim ve Randevu',
+    description: 'Ankara Çankaya yüz yüze ve online psikoterapi için WhatsApp veya iletişim formu.',
+    url: 'https://nisaaygun.com/iletisim',
+  },
 };
 
 export default async function ContactPage() {
@@ -30,11 +37,27 @@ export default async function ContactPage() {
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="space-y-6 lg:col-span-5">
+          <CalmReveal className="space-y-6 lg:col-span-5">
+            <div
+              className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border"
+              style={{
+                borderColor: 'var(--border-subtle)',
+                boxShadow: 'var(--shadow-subtle)',
+              }}
+            >
+              <Image
+                src="/images/4.jpeg"
+                alt="Masa saatinin üzerinden geçen prizma ışığı"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+            </div>
+
             <div
               className="rounded-2xl border p-7"
               style={{
-                backgroundColor: 'var(--surface-subtle)',
+                backgroundColor: 'var(--color-parchment)',
                 borderColor: 'var(--border-subtle)',
               }}
             >
@@ -103,8 +126,20 @@ export default async function ContactPage() {
                   </p>
                 </div>
               )}
+              <div className="border-t pt-4" style={{ borderColor: 'var(--border-subtle)' }}>
+                <p className="font-semibold" style={{ color: 'var(--text-heading)' }}>
+                  Sosyal medya
+                </p>
+                <div className="mt-2.5">
+                  <SocialLinks
+                    instagramUrl={settings.instagramUrl}
+                    linkedinUrl={settings.linkedinUrl}
+                    tone="light"
+                  />
+                </div>
+              </div>
             </div>
-          </div>
+          </CalmReveal>
 
           <div className="lg:col-span-7">
             <ContactForm />

@@ -1,7 +1,7 @@
 import React from 'react';
 import { HOME_CONTENT } from '@/content/home';
 import { WaveDivider } from '@/components/svg/OrganicShapes';
-import { TactileLinkButton } from '@/components/motion/MotionPrimitives';
+import { CalmReveal, TactileLinkButton } from '@/components/motion/MotionPrimitives';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 import type { SiteSettings } from '@/sanity/queries';
 
@@ -10,7 +10,12 @@ export function ClosingContactBand({ settings }: { settings: SiteSettings }) {
 
   return (
     <div>
-      <WaveDivider />
+      <WaveDivider
+        topColor="var(--surface-subtle)"
+        bottomColor="var(--surface-inverse)"
+        accentLayer="var(--color-ochre)"
+        warmLayer="var(--color-sienna)"
+      />
       <section
         className="py-16 md:py-24"
         style={{
@@ -19,7 +24,7 @@ export function ClosingContactBand({ settings }: { settings: SiteSettings }) {
         }}
       >
         <div className="editorial-container">
-          <div className="max-w-2xl">
+          <CalmReveal className="max-w-2xl">
             <h2
               className="text-3xl font-medium leading-tight md:text-4xl"
               style={{ color: 'var(--text-on-dark)' }}
@@ -44,7 +49,7 @@ export function ClosingContactBand({ settings }: { settings: SiteSettings }) {
                 WhatsApp&apos;tan Yazın
               </TactileLinkButton>
             </div>
-          </div>
+          </CalmReveal>
         </div>
       </section>
     </div>

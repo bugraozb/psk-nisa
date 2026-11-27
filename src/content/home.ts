@@ -2,29 +2,27 @@ export const HOME_CONTENT = {
   hero: {
     headline: 'Kendi hızınızda, güvenli bir terapi alanı.',
     sentence:
-      'Klinik Psikolog Nisa Aygün ile Ankara’da yüz yüze ve Türkiye geneli online yetişkin bireysel psikoterapi.',
+      'Klinik Psikolog Nisanur Aygün ile Ankara’da yüz yüze ve Türkiye geneli online BDT yönelimli yetişkin bireysel psikoterapi.',
     primaryCta: 'İlk Değerlendirme Talebi',
     secondaryCta: "WhatsApp'tan Yazın",
-    portraitPlaceholderTitle: '[FOTOĞRAF: Nisa Aygün Portre]',
-    portraitPlaceholderNote: 'Yüksek çözünürlüklü portre görseli eklenecek (4:5 oran)',
+    portraitPlaceholderTitle: 'Klinik Psikolog Nisanur Aygün',
+    portraitPlaceholderNote: 'Hacettepe Üniversitesi Klinik Psikoloji',
   },
   approach: {
-    heading: 'Yetişkin bireysel psikoterapiye sakin ve etik bir yaklaşım',
-    lead: 'Terapi, yalnızca zorlandığınız semptomları azaltmak değil; yaşadığınız döngüleri anlamlandırmak ve kendi yaşamınızla daha sağlam bir ilişki kurmak için açılan düzenli bir alandır.',
-    placeholderNote:
-      '[METİN EKLENECEK — Nisa Hanım’ın benimsediği terapi ekolü, klinik deneyimi ve çalışma ilkeleri burada yer alacaktır.]',
+    heading: 'BDT yönelimli, sakin ve etik bir psikoterapi yaklaşımı',
+    lead: 'Hacettepe Üniversitesi Psikoloji lisans ve Klinik Psikoloji yüksek lisans eğitiminin ardından, yetişkinlerle yüz yüze ve online olarak Bilişsel Davranışçı Terapi (BDT) yönelimli bireysel psikoterapi çalışmalarını yürütmektedir.',
     highlights: [
       {
-        title: 'Ankara yüz yüze görüşmeler',
-        text: 'Sakin ve gizliliğe özen gösteren ofis ortamında haftalık düzenli bireysel seanslar.',
+        title: 'Bilişsel Davranışçı Terapi (BDT) odağı',
+        text: 'Düşünce, duygu ve davranış döngülerini birlikte anlamlandırmaya; günlük yaşamda işlevsel ve sürdürülebilir baş etme becerileri geliştirmeye odaklanan yapılandırılmış ve iş birliğine dayalı süreç.',
       },
       {
-        title: 'Online psikoterapi',
-        text: 'Bulunduğunuz şehirden veya yurt dışından aynı etik çerçeve ve düzenle çevrim içi görüşme imkânı.',
+        title: 'Ankara yüz yüze & online görüşmeler',
+        text: 'Ankara’da gizliliğe özen gösteren sakin ofis ortamında yüz yüze veya Türkiye ve yurt dışından aynı etik çerçeveyle online bireysel seanslar.',
       },
       {
-        title: 'Gizlilik ve etik çerçeve',
-        text: 'Tüm görüşmeler ve paylaşımlar klinik psikoloji meslek etiği ve gizlilik ilkeleri doğrultusunda yürütülür.',
+        title: 'Akademik temelli ve etik çalışma',
+        text: 'Hacettepe Üniversitesi Klinik Psikoloji eğitimi, süpervizyon desteği, TÜBİTAK araştırma deneyimi ve Türk Psikologlar Derneği üyeliği ile bilimsel ve etik ilkeler doğrultusunda çalışma.',
       },
     ],
   },

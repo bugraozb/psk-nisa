@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import type { ContactFormValues } from '@/lib/contact-schema';
+import { trackEvent } from '@/lib/analytics';
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -47,6 +48,7 @@ export function ContactForm() {
       }
 
       setStatus('success');
+      trackEvent('contact_form_submitted', { preference: sessionPreference });
       setFeedback(
         data.message || 'Mesajınız ulaştı. En kısa sürede sizinle iletişime geçilecektir.'
       );
@@ -83,6 +85,7 @@ export function ContactForm() {
           id="contact-website"
           name="website"
           type="text"
+          aria-hidden="true"
           tabIndex={-1}
           autoComplete="off"
           value={website}

@@ -14,17 +14,23 @@ export interface SiteSettings {
   contactEmail: string;
   officeDistrict?: string | null;
   workingHours?: string | null;
+  instagramUrl?: string | null;
+  linkedinUrl?: string | null;
   cityLabel: string;
 }
 
 const DEFAULT_SETTINGS: SiteSettings = {
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || null,
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '+90 543 951 42 13',
   whatsappPrefill:
-    'Merhaba Nisa Hanım, yetişkin bireysel psikoterapi ilk değerlendirme seansı hakkında bilgi almak istiyorum.',
+    'Merhaba, Ankara Çankaya yüz yüze veya online yetişkin bireysel psikoterapi ilk değerlendirme seansı hakkında bilgi almak istiyorum.',
   contactEmail: process.env.CONTACT_TO_EMAIL || 'iletisim@nisaaygun.com',
-  officeDistrict: null,
-  workingHours: 'Hafta içi ve randevu ile (Saatler güncellenecektir)',
-  cityLabel: 'Ankara (Yüz Yüze) & Online',
+  officeDistrict: 'Çankaya',
+  workingHours: 'Hafta içi ve randevu ile',
+  instagramUrl:
+    process.env.NEXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/kln.psk.nisanuraygun/',
+  linkedinUrl:
+    process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://www.linkedin.com/in/nisaaygun/',
+  cityLabel: 'Çankaya, Ankara (Yüz Yüze) & Online',
 };
 
 interface RawSanityPost {
@@ -53,7 +59,9 @@ export async function getSiteSettings(): Promise<SiteSettings> {
         whatsappPrefill,
         contactEmail,
         officeDistrict,
-        workingHours
+        workingHours,
+        instagramUrl,
+        linkedinUrl
       }`,
       {},
       { next: { revalidate: 60 } }

@@ -23,7 +23,7 @@ describe('Blog listing and detail edge cases', () => {
     });
     render(ui);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    expect(screen.getByText(/dk okuma/i)).toBeTruthy();
+    expect(screen.getAllByText(/dk okuma/i).length).toBeGreaterThanOrEqual(1);
   });
 
   it('blocks javascript: links in PortableText and keeps KVKK link outside checkbox label', () => {

@@ -9,7 +9,8 @@ export const siteSettingsType = defineType({
       name: 'whatsappNumber',
       title: 'WhatsApp Numarası',
       type: 'string',
-      description: 'Örnek: +90 532 000 00 00 (Boş bırakılırsa butonlar iletişim formuna yönlenir.)',
+      initialValue: '+90 543 951 42 13',
+      description: 'Örnek: +90 543 951 42 13 (Boş bırakılırsa butonlar iletişim formuna yönlenir.)',
     }),
     defineField({
       name: 'whatsappPrefill',
@@ -28,6 +29,7 @@ export const siteSettingsType = defineType({
       name: 'officeDistrict',
       title: 'Ankara Ofis Semt / Adres Bilgisi',
       type: 'string',
+      initialValue: 'Çankaya',
       description: 'Örn. Çankaya, Ankara (Tam adres paylaşmak istemiyorsanız semt yazabilirsiniz.)',
     }),
     defineField({
@@ -35,6 +37,20 @@ export const siteSettingsType = defineType({
       title: 'Çalışma Saatleri',
       type: 'string',
       description: 'Örn. Hafta içi 09:30 – 19:00, Cumartesi randevu ile',
+    }),
+    defineField({
+      name: 'instagramUrl',
+      title: 'Instagram Profil Adresi',
+      type: 'url',
+      initialValue: 'https://www.instagram.com/kln.psk.nisanuraygun/',
+      description: 'Örn. https://www.instagram.com/kln.psk.nisanuraygun/',
+    }),
+    defineField({
+      name: 'linkedinUrl',
+      title: 'LinkedIn Profil Adresi',
+      type: 'url',
+      initialValue: 'https://www.linkedin.com/in/nisaaygun/',
+      description: 'Örn. https://www.linkedin.com/in/nisaaygun/',
     }),
   ],
 });

@@ -3,12 +3,16 @@ import React from 'react';
 interface WaveDividerProps {
   topColor?: string;
   bottomColor?: string;
+  accentLayer?: string;
+  warmLayer?: string;
   className?: string;
 }
 
 export function WaveDivider({
   topColor = 'var(--surface-page)',
   bottomColor = 'var(--surface-inverse)',
+  accentLayer = 'var(--color-ochre)',
+  warmLayer = 'var(--color-sienna)',
   className = '',
 }: WaveDividerProps) {
   return (
@@ -18,19 +22,24 @@ export function WaveDivider({
       style={{ backgroundColor: topColor }}
     >
       <svg
-        viewBox="0 0 1440 110"
+        viewBox="0 0 1440 128"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="block h-[56px] w-full md:h-[92px]"
+        className="block h-[64px] w-full md:h-[108px]"
         preserveAspectRatio="none"
       >
         <path
-          d="M0 64C210 18 420 12 690 48C960 84 1210 78 1440 34V110H0V64Z"
-          fill="var(--color-parchment)"
-          fillOpacity="0.45"
+          d="M0 44C240 6 480 8 760 44C1040 80 1240 66 1440 24V128H0V44Z"
+          fill={accentLayer}
+          fillOpacity="0.34"
         />
         <path
-          d="M0 82C260 44 510 38 780 68C1050 98 1260 88 1440 52V110H0V82Z"
+          d="M0 68C260 28 520 26 810 64C1100 102 1280 84 1440 44V128H0V68Z"
+          fill={warmLayer}
+          fillOpacity="0.38"
+        />
+        <path
+          d="M0 90C280 56 540 52 820 84C1100 116 1280 100 1440 66V128H0V90Z"
           fill={bottomColor}
         />
       </svg>
@@ -42,21 +51,45 @@ export function HeroOrganicFrame({ className = '' }: { className?: string }) {
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 480 540"
+      viewBox="0 0 520 580"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >
       <path
-        d="M84 52C154 6 282 -6 364 42C446 90 478 214 452 326C426 438 342 522 224 532C106 542 18 468 8 346C-2 224 14 98 84 52Z"
+        d="M92 54C168 4 304 -10 392 44C480 98 516 232 486 352C456 472 364 562 238 572C112 582 18 502 8 370C-2 238 16 104 92 54Z"
         fill="var(--color-parchment)"
-        fillOpacity="0.68"
       />
       <path
-        d="M116 94C186 58 294 52 362 98C430 144 446 254 416 346C386 438 308 498 212 496C116 494 46 424 44 316C42 208 46 130 116 94Z"
-        stroke="var(--color-olive)"
-        strokeOpacity="0.34"
-        strokeWidth="1.5"
+        d="M148 36C240 8 362 32 430 104C498 176 508 308 456 404C404 500 288 552 184 532C80 512 22 414 28 296C34 178 56 64 148 36Z"
+        fill="var(--color-ochre)"
+        fillOpacity="0.24"
+      />
+      <path
+        d="M118 96C192 56 312 50 386 102C460 154 476 274 442 372C408 470 322 532 218 528C114 524 42 446 42 330C42 214 44 136 118 96Z"
+        stroke="var(--color-sienna)"
+        strokeOpacity="0.45"
+        strokeWidth="2"
+      />
+      <circle cx="446" cy="96" r="24" fill="var(--color-olive)" fillOpacity="0.32" />
+      <circle cx="54" cy="466" r="18" fill="var(--color-sienna)" fillOpacity="0.28" />
+    </svg>
+  );
+}
+
+export function SubtleBlobAccent({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 400 400"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+    >
+      <path
+        d="M78 62C140 16 254 14 318 68C382 122 396 232 346 304C296 376 182 396 104 348C26 300 -10 198 22 122C36 88 52 80 78 62Z"
+        fill="var(--color-ochre)"
+        fillOpacity="0.18"
       />
     </svg>
   );
