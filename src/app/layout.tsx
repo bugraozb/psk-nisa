@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Newsreader, Plus_Jakarta_Sans } from 'next/font/google';
+import { SiteShell } from '@/components/layout/SiteShell';
 import './globals.css';
 
 const newsreader = Newsreader({
@@ -54,7 +55,7 @@ export default function RootLayout({
         <a href="#icerik" className="skip-link">
           Ana içeriğe geç
         </a>
-        {children}
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );
