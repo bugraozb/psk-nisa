@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+  --color-oxblood: var(--color-oxblood);
+  --color-olive: var(--color-olive);
+  --color-parchment: var(--color-parchment);
+  --color-ochre: var(--color-ochre);
+  --color-sienna: var(--color-sienna);
+  --color-paper: var(--surface-page);
+  --color-paper-soft: var(--surface-subtle);
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-secondary);
+}
