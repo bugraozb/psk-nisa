@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import BlogListPage from '@/app/yazilar/page';
 import BlogDetailPage from '@/app/yazilar/[slug]/page';
+import { isSafeHref } from '@/components/blog/PortableTextRenderer';
+import { ContactForm } from '@/components/contact/ContactForm';
 
 describe('Blog listing and detail edge cases', () => {
   it('shows calm empty state with reset link for unknown category filter', async () => {
@@ -22,5 +24,16 @@ describe('Blog listing and detail edge cases', () => {
     render(ui);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getByText(/dk okuma/i)).toBeTruthy();
+  });
+
+  it('blocks javascript: links in PortableText and keeps KVKK link outside checkbox label', () => {
+    expect(isSafeHref('javascript:alert(1)')).toBe(false);
+    expect(isSafeHref('https://nisaaygun.com/hakkimda')).toBe(true);
+    expect(isSafeHref('/iletisim')).toBe(true);
+
+    const { container } = render(<ContactForm />);
+    const kvkkLink = container.querySelector('a[href="/gizlilik-ve-kvkk"]');
+    expect(kvkkLink).toBeTruthy();
+    expect(kvkkLink?.closest('label')).toBeNull();
   });
 });

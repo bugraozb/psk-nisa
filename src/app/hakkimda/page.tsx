@@ -5,6 +5,8 @@ import { TactileLinkButton } from '@/components/motion/MotionPrimitives';
 import { getSiteSettings } from '@/sanity/queries';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: 'Hakkımda',
   description:

@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getPostBySlug, getSiteSettings } from '@/sanity/queries';
 import { PortableTextRenderer } from '@/components/blog/PortableTextRenderer';
-import { buildBlogPostingJsonLd, buildBreadcrumbJsonLd } from '@/lib/seo';
+import { buildBlogPostingJsonLd, buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 import { TactileLinkButton } from '@/components/motion/MotionPrimitives';
 
@@ -72,11 +72,11 @@ export default async function BlogDetailPage({
     <main id="icerik" className="py-14 md:py-20">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
 
       <article className="editorial-container">

@@ -20,8 +20,8 @@ export function WorkingAreasSection() {
               <div className="mt-6">
                 <Link
                   href="/calisma-alanlari"
-                  className="inline-flex min-h-[44px] items-center text-sm font-semibold underline underline-offset-4 transition-opacity hover:opacity-75"
-                  style={{ color: 'var(--accent-primary)' }}
+                  className="inline-flex min-h-[44px] items-center text-sm font-semibold underline underline-offset-4 hover:decoration-2"
+                  style={{ color: 'var(--accent-primary-hover)' }}
                 >
                   Tüm çalışma alanları
                 </Link>

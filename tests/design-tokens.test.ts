@@ -29,5 +29,15 @@ describe('Design System Tokens', () => {
     expect(contrastRatio('#5F433B', '#FAF6EE')).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio('#FAF6EE', '#480902')).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio('#FAF6EE', '#B54B11')).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#963C0C', '#F3EAD8')).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('uses WCAG AA compliant dark sienna link color on subtle surface in ApproachSection', () => {
+    const approach = readFileSync(
+      resolve(process.cwd(), 'src/components/home/ApproachSection.tsx'),
+      'utf8'
+    );
+    expect(approach).toContain('var(--accent-primary-hover)');
+    expect(approach).not.toContain('var(--accent-primary)');
   });
 });

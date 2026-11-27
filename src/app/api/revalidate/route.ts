@@ -10,6 +10,8 @@ export async function POST(request: Request) {
   }
 
   revalidatePath('/');
+  revalidatePath('/hakkimda');
+  revalidatePath('/calisma-alanlari');
   revalidatePath('/yazilar');
   revalidatePath('/yazilar/[slug]', 'page');
   revalidatePath('/iletisim');

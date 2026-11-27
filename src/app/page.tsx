@@ -1,6 +1,6 @@
 import React from 'react';
 import { getPosts, getSiteSettings } from '@/sanity/queries';
-import { buildPracticeJsonLd } from '@/lib/seo';
+import { buildPracticeJsonLd, serializeJsonLd } from '@/lib/seo';
 import { HeroSection } from '@/components/home/HeroSection';
 import { ApproachSection } from '@/components/home/ApproachSection';
 import { WorkingAreasSection } from '@/components/home/WorkingAreasSection';
@@ -18,7 +18,7 @@ export default async function HomePage() {
     <main id="icerik">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <HeroSection settings={settings} />
       <ApproachSection />

@@ -187,7 +187,10 @@ export function ContactForm() {
             onChange={(e) => setKvkkConsent(e.target.checked)}
             className="mt-1 h-4 w-4 shrink-0"
           />
-          <label htmlFor="contact-kvkk" className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          <div className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            <label htmlFor="contact-kvkk">
+              Kişisel verilerimin talebime yanıt verilmesi amacıyla işlenmesini onaylıyorum.
+            </label>{' '}
             <Link
               href="/gizlilik-ve-kvkk"
               className="underline underline-offset-4"
@@ -195,9 +198,7 @@ export function ContactForm() {
             >
               KVKK ve Gizlilik Aydınlatma Metni
             </Link>
-            ’ni okudum ve iletişim bilgilerimin talebime yanıt verilmesi amacıyla işlenmesini
-            onaylıyorum.
-          </label>
+          </div>
         </div>
       </div>
 

@@ -3,6 +3,8 @@ import { getPosts } from '@/sanity/queries';
 
 const BASE_URL = 'https://nisaaygun.com';
 
+export const revalidate = 60;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPosts();
 

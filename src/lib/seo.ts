@@ -74,6 +74,10 @@ export function buildBlogPostingJsonLd(post: BlogPostDetail) {
   };
 }
 
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
 export function buildBreadcrumbJsonLd(items: Array<{ name: string; url: string }>) {
   return {
     '@context': 'https://schema.org',

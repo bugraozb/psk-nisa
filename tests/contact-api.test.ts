@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { contactSchema, isValidEmail } from '@/lib/contact-schema';
+import { contactSchema, isValidEmail, sanitizeHeaderText } from '@/lib/contact-schema';
 import { POST } from '@/app/api/contact/route';
 
 describe('Contact schema and API route', () => {
@@ -84,5 +84,11 @@ describe('Contact schema and API route', () => {
       }),
     });
     expect((await POST(fastReq)).status).toBe(400);
+  });
+
+  it('rejects comma/angle-bracket emails and strips CRLF from email header text', () => {
+    expect(isValidEmail('a,b@example.com')).toBe(false);
+    expect(isValidEmail('a<script>@example.com')).toBe(false);
+    expect(sanitizeHeaderText("Ayşe\r\nBcc: evil@example.com")).toBe('Ayşe Bcc: evil@example.com');
   });
 });

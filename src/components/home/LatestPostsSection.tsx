@@ -33,8 +33,8 @@ export function LatestPostsSection({ posts }: { posts: BlogPostSummary[] }) {
             </div>
             <Link
               href="/yazilar"
-              className="inline-flex min-h-[44px] items-center text-sm font-semibold underline underline-offset-4 transition-opacity hover:opacity-75"
-              style={{ color: 'var(--accent-primary)' }}
+              className="inline-flex min-h-[44px] items-center text-sm font-semibold underline underline-offset-4 hover:decoration-2"
+              style={{ color: 'var(--accent-primary-hover)' }}
             >
               Tüm yazıları gör
             </Link>

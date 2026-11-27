@@ -1,7 +1,11 @@
 import { z } from 'zod';
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
 const TR_PHONE_REGEX = /^(?:\+?90|0)?5\d{9}$/;
+
+export function sanitizeHeaderText(value: string): string {
+  return value.replace(/[\r\n]+/g, ' ').trim();
+}
 
 export function isValidEmail(value: string): boolean {
   return EMAIL_REGEX.test(value.trim());

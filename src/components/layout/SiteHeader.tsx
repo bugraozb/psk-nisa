@@ -57,9 +57,9 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? 'page' : undefined}
-                className="text-sm font-medium transition-opacity duration-150 hover:opacity-75"
+                className="text-sm font-medium underline-offset-4 hover:underline"
                 style={{
-                  color: isActive ? 'var(--accent-primary)' : 'var(--text-primary)',
+                  color: isActive ? 'var(--accent-primary-hover)' : 'var(--text-primary)',
                 }}
               >
                 {item.label}
