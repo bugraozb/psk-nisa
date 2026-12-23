@@ -5,27 +5,28 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import type { WorkingAreaItem } from '@/content/areas';
+import { assetPath } from '@/lib/asset-path';
 import { useContactDrawer } from '@/components/contact/ContactDrawerContext';
 
 const AREA_IMAGES: Record<string, { src: string; alt: string }> = {
   'kaygi-ve-stres': {
-    src: '/images/5.jpeg',
+    src: assetPath('/images/5.jpeg'),
     alt: 'Zeytin yeşili suda ışık huzmeleri arasında sakin bir akış',
   },
   'duygu-durum-ve-depresyon': {
-    src: '/images/editorial-light-paper.jpg',
+    src: assetPath('/images/editorial-light-paper.jpg'),
     alt: 'Derin gölgeden süzülen sıcak gün ışığı ve mimari kemer',
   },
   'iliskiler-ve-sinirlar': {
-    src: '/images/editorial-sanctuary.jpg',
+    src: assetPath('/images/editorial-sanctuary.jpg'),
     alt: 'Gün ışığı alan sakin ve güvenli terapi odası atmosferi',
   },
   'oz-deger-ve-mukemmeliyetcilik': {
-    src: '/images/editorial-botanical-study.jpg',
+    src: assetPath('/images/editorial-botanical-study.jpg'),
     alt: 'Gün ışığı altında açık defter, pirinç kalem ve zeytin dalı gölgesi',
   },
   'yasam-gecisleri-ve-yas': {
-    src: '/images/3.jpeg',
+    src: assetPath('/images/3.jpeg'),
     alt: 'Ahşap duvara düşen sıcak gün batımı pencere ışığı',
   },
 };

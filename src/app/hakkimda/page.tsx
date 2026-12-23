@@ -12,6 +12,7 @@ import { HeroOrganicFrame } from '@/components/svg/OrganicShapes';
 import { PageBanner } from '@/components/layout/PageBanner';
 import { getSiteSettings } from '@/sanity/queries';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
+import { assetPath } from '@/lib/asset-path';
 
 export const revalidate = 60;
 
@@ -53,7 +54,7 @@ export default async function AboutPage() {
               }}
             >
               <Image
-                src="/images/portre.jpeg"
+                src={assetPath('/images/portre.jpeg')}
                 alt="Klinik Psikolog Nisanur Aygün portre fotoğrafı"
                 fill
                 priority

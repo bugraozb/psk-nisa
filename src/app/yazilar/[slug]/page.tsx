@@ -13,6 +13,11 @@ import { TactileLinkButton } from '@/components/motion/MotionPrimitives';
 
 export const revalidate = 60;
 
+export async function generateStaticParams() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ slug: post.slug }));
+}
+
 function formatTurkishDate(isoDate: string): string {
   try {
     return new Intl.DateTimeFormat('tr-TR', {

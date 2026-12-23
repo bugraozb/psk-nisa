@@ -2,6 +2,7 @@
 
 import React, { useRef } from 'react';
 import Image from 'next/image';
+import { assetPath } from '@/lib/asset-path';
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 
 export function AtmosphericInterlude() {
@@ -30,7 +31,7 @@ export function AtmosphericInterlude() {
         className="pointer-events-none absolute inset-0"
       >
         <Image
-          src="/images/editorial-light-paper.jpg"
+          src={assetPath('/images/editorial-light-paper.jpg')}
           alt=""
           fill
           sizes="100vw"

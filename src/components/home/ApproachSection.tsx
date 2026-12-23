@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { HOME_CONTENT } from '@/content/home';
+import { assetPath } from '@/lib/asset-path';
 import { CalmReveal, StaggerGroup, StaggerItem } from '@/components/motion/MotionPrimitives';
 
 export function ApproachSection() {
@@ -84,7 +85,7 @@ export function ApproachSection() {
                 className="relative h-full w-full"
               >
                 <Image
-                  src="/images/editorial-sanctuary.jpg"
+                  src={assetPath('/images/editorial-sanctuary.jpg')}
                   alt="Gün ışığı alan, sakin ve sıcak psikoterapi odası atmosferi"
                   fill
                   sizes="(max-width: 1024px) 100vw, 48vw"

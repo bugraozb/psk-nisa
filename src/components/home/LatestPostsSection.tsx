@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import type { BlogPostSummary } from '@/sanity/queries';
+import { assetPath } from '@/lib/asset-path';
 import { CalmReveal } from '@/components/motion/MotionPrimitives';
 
 function formatTurkishDate(isoDate: string): string {
@@ -52,7 +53,7 @@ export function LatestPostsSection({ posts }: { posts: BlogPostSummary[] }) {
                 style={{ borderColor: 'var(--border-subtle)' }}
               >
                 <Image
-                  src={featured.coverImageUrl || '/images/editorial-botanical-study.jpg'}
+                  src={assetPath(featured.coverImageUrl || '/images/editorial-botanical-study.jpg')}
                   alt={featured.coverImageAlt || featured.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 56vw"

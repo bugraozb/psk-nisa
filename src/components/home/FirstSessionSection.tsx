@@ -4,6 +4,7 @@ import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { HOME_CONTENT } from '@/content/home';
+import { assetPath } from '@/lib/asset-path';
 import { CalmReveal } from '@/components/motion/MotionPrimitives';
 import { useContactDrawer } from '@/components/contact/ContactDrawerContext';
 
@@ -61,7 +62,7 @@ export function FirstSessionSection() {
                 className="relative h-full w-full"
               >
                 <Image
-                  src="/images/editorial-sanctuary.jpg"
+                  src={assetPath('/images/editorial-sanctuary.jpg')}
                   alt="Gün ışığı alan sakin terapi odası"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"

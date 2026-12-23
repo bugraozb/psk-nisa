@@ -58,6 +58,13 @@ export function QuickContactDrawer({
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (process.env.NEXT_PUBLIC_STATIC_PREVIEW === 'true') {
+      setStatus('success');
+      setFeedback(
+        'Bu bağlantı statik içerik önizlemesidir; canlı sitede talebiniz doğrudan e-posta olarak iletilecektir. Şimdilik WhatsApp üzerinden yazabilirsiniz.'
+      );
+      return;
+    }
     setStatus('submitting');
     setFeedback('');
 

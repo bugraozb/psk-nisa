@@ -5,6 +5,7 @@ import { WaveDivider } from '@/components/svg/OrganicShapes';
 import { LiquidAuraCanvas } from '@/components/webgl/LiquidAuraCanvas';
 import { CalmReveal, TactileLinkButton } from '@/components/motion/MotionPrimitives';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
+import { assetPath } from '@/lib/asset-path';
 import type { SiteSettings } from '@/sanity/queries';
 
 export function ClosingContactBand({ settings }: { settings: SiteSettings }) {
@@ -74,7 +75,7 @@ export function ClosingContactBand({ settings }: { settings: SiteSettings }) {
                 }}
               >
                 <Image
-                  src="/images/editorial-light-paper.jpg"
+                  src={assetPath('/images/editorial-light-paper.jpg')}
                   alt="Derin gölgeden süzülen sıcak gün ışığı ve mimari kemer"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"

@@ -21,6 +21,13 @@ export function ContactForm() {
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (process.env.NEXT_PUBLIC_STATIC_PREVIEW === 'true') {
+      setStatus('success');
+      setFeedback(
+        'Bu bağlantı statik içerik önizlemesidir; canlı sitede mesajınız doğrudan e-posta olarak iletilecektir. Şimdilik WhatsApp üzerinden ulaşabilirsiniz.'
+      );
+      return;
+    }
     setStatus('submitting');
     setFeedback('');
 

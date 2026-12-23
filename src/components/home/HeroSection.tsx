@@ -20,6 +20,7 @@ import {
 } from '@/components/motion/MotionPrimitives';
 import { useContactDrawer } from '@/components/contact/ContactDrawerContext';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
+import { assetPath } from '@/lib/asset-path';
 import { trackEvent } from '@/lib/analytics';
 import type { SiteSettings } from '@/sanity/queries';
 
@@ -155,7 +156,7 @@ export function HeroSection({ settings }: { settings: SiteSettings }) {
                     }}
                   >
                     <Image
-                      src="/images/portre.jpeg"
+                      src={assetPath('/images/portre.jpeg')}
                       alt="Klinik Psikolog Nisanur Aygün portre fotoğrafı"
                       fill
                       priority

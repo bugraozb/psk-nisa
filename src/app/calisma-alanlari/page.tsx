@@ -7,6 +7,7 @@ import { CalmReveal, TactileLinkButton } from '@/components/motion/MotionPrimiti
 import { PageBanner } from '@/components/layout/PageBanner';
 import { getSiteSettings } from '@/sanity/queries';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
+import { assetPath } from '@/lib/asset-path';
 
 export const revalidate = 60;
 
@@ -111,7 +112,7 @@ export default async function WorkingAreasPage() {
             <div className="lg:col-span-5">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl">
                 <Image
-                  src="/images/editorial-sanctuary.jpg"
+                  src={assetPath('/images/editorial-sanctuary.jpg')}
                   alt="Gün ışığı alan sakin terapi odası"
                   fill
                   sizes="(max-width: 1024px) 100vw, 38vw"

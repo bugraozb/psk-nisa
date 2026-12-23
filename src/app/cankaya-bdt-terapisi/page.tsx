@@ -6,6 +6,7 @@ import { WORKING_AREAS } from '@/content/areas';
 import { getSiteSettings } from '@/sanity/queries';
 import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
+import { assetPath } from '@/lib/asset-path';
 import { CalmReveal, TactileLinkButton } from '@/components/motion/MotionPrimitives';
 
 export const revalidate = 60;
@@ -74,7 +75,7 @@ export default async function CankayaBdtPage() {
               }}
             >
               <Image
-                src="/images/3.jpeg"
+                src={assetPath('/images/3.jpeg')}
                 alt="Sıcak gün batımı pencere ışığı"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"

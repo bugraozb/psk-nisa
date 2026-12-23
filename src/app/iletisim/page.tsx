@@ -3,6 +3,7 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import { getSiteSettings } from '@/sanity/queries';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
+import { assetPath } from '@/lib/asset-path';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { CalmReveal, TactileLinkButton } from '@/components/motion/MotionPrimitives';
 import { SocialLinks } from '@/components/layout/SocialLinks';
@@ -45,7 +46,7 @@ export default async function ContactPage() {
               }}
             >
               <Image
-                src="/images/editorial-botanical-study.jpg"
+                src={assetPath('/images/editorial-botanical-study.jpg')}
                 alt="Gün ışığı altında açık defter ve pirinç kalem"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
