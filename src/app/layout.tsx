@@ -1,20 +1,21 @@
 import type { Metadata } from 'next';
-import { Newsreader, Plus_Jakarta_Sans } from 'next/font/google';
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { SiteShell } from '@/components/layout/SiteShell';
 import { getSiteSettings } from '@/sanity/queries';
 import './globals.css';
 
-const newsreader = Newsreader({
+const cormorantGaramond = Cormorant_Garamond({
   subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600'],
+  weight: ['300', '400', '500', '600'],
+  style: ['normal', 'italic'],
   variable: '--font-display',
   display: 'swap',
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600'],
   variable: '--font-body',
   display: 'swap',
 });
@@ -73,7 +74,7 @@ export default async function RootLayout({
   const settings = await getSiteSettings();
 
   return (
-    <html lang="tr" className={`${newsreader.variable} ${plusJakartaSans.variable}`}>
+    <html lang="tr" className={`${cormorantGaramond.variable} ${plusJakartaSans.variable}`}>
       <body className="min-h-screen flex flex-col">
         <a href="#icerik" className="skip-link">
           Ana içeriğe geç

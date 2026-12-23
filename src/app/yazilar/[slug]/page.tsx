@@ -210,7 +210,7 @@ export default async function BlogDetailPage({
               <TactileLinkButton
                 href={whatsapp.href}
                 external={whatsapp.isExternal}
-                variant="ochre"
+                variant="gold"
               >
                 WhatsApp&apos;tan Yazın
               </TactileLinkButton>
@@ -232,7 +232,7 @@ export default async function BlogDetailPage({
                     }}
                   >
                     {related.category && (
-                      <p className="text-xs font-medium" style={{ color: 'var(--accent-olive-text)' }}>
+                      <p className="text-xs font-medium" style={{ color: 'var(--accent-botanical-text)' }}>
                         {related.category.title}
                       </p>
                     )}

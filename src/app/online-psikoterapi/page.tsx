@@ -58,7 +58,7 @@ export default async function OnlineTherapyPage() {
               <TactileLinkButton
                 href={whatsapp.href}
                 external={whatsapp.isExternal}
-                variant="ochre"
+                variant="gold"
               >
                 WhatsApp&apos;tan Yazın
               </TactileLinkButton>

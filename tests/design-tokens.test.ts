@@ -17,22 +17,24 @@ function contrastRatio(hex1: string, hex2: string): number {
 describe('Design System Tokens', () => {
   const css = readFileSync(resolve(process.cwd(), 'src/styles/tokens.css'), 'utf8');
 
-  it('includes Hallmark stamp on line 1 and all 5 brand hexes', () => {
+  it('includes Hallmark stamp on line 1 and all 5 contemporary botanical palette hexes', () => {
     expect(css.split('\n')[0]).toMatch(/^\/\* Hallmark:/);
-    for (const hex of ['#480902', '#937B25', '#E6D1A4', '#E1A93C', '#B54B11']) {
+    for (const hex of ['#0F1D18', '#2D5A47', '#E7ECE7', '#D6B25E', '#B5481B']) {
       expect(css.toUpperCase()).toContain(hex);
     }
   });
 
-  it('meets WCAG AA contrast on all core text/surface pairs', () => {
-    expect(contrastRatio('#2B0804', '#FAF6EE')).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio('#5F433B', '#FAF6EE')).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio('#FAF6EE', '#480902')).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio('#FAF6EE', '#B54B11')).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio('#963C0C', '#F3EAD8')).toBeGreaterThanOrEqual(4.5);
+  it('meets WCAG AA contrast on all core botanical text/surface pairs', () => {
+    expect(contrastRatio('#13221C', '#F7F5F0')).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#44564E', '#F7F5F0')).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#F7F5F0', '#0F1D18')).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#CBD8D1', '#0F1D18')).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#0F1D18', '#D6B25E')).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#F7F5F0', '#B5481B')).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#933813', '#E7ECE7')).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('uses WCAG AA compliant dark sienna link color on subtle surface in ApproachSection', () => {
+  it('uses WCAG AA compliant deep terracotta link color on sage surface in ApproachSection', () => {
     const approach = readFileSync(
       resolve(process.cwd(), 'src/components/home/ApproachSection.tsx'),
       'utf8'

@@ -5,11 +5,11 @@
 @theme inline {
   --font-sans: var(--font-body);
   --font-serif: var(--font-display);
-  --color-oxblood: var(--color-oxblood);
-  --color-olive: var(--color-olive);
-  --color-parchment: var(--color-parchment);
-  --color-ochre: var(--color-ochre);
-  --color-sienna: var(--color-sienna);
+  --color-forest: var(--color-forest);
+  --color-eucalyptus: var(--color-eucalyptus);
+  --color-sage-mist: var(--color-sage-mist);
+  --color-gold: var(--color-gold);
+  --color-terracotta: var(--color-terracotta);
   --color-paper: var(--surface-page);
   --color-paper-soft: var(--surface-subtle);
   --color-ink: var(--text-primary);

@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="16" fill="#480902" />
-  <circle cx="50" cy="14" r="5" fill="#E1A93C" />
+  <rect width="64" height="64" rx="16" fill="#0F1D18" />
+  <circle cx="50" cy="14" r="5" fill="#D6B25E" />
   <text
     x="32"
     y="41"
     text-anchor="middle"
-    fill="#FAF6EE"
+    fill="#F7F5F0"
     font-family="Georgia, serif"
     font-size="26"
     font-weight="500"

@@ -110,7 +110,7 @@ export default async function WorkingAreaDetailPage({
                     <span
                       aria-hidden="true"
                       className="mt-2 h-2 w-2 shrink-0 rounded-full"
-                      style={{ backgroundColor: 'var(--color-sienna)' }}
+                      style={{ backgroundColor: 'var(--color-terracotta)' }}
                     />
                     <span>{item}</span>
                   </li>
@@ -168,7 +168,7 @@ export default async function WorkingAreaDetailPage({
             <div
               className="rounded-2xl border p-6 md:p-7"
               style={{
-                backgroundColor: 'var(--color-parchment)',
+                backgroundColor: 'var(--surface-sage)',
                 borderColor: 'var(--border-subtle)',
               }}
             >

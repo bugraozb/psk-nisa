@@ -5,6 +5,10 @@ import { usePathname } from 'next/navigation';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
 import { FloatingWhatsAppButton } from './FloatingWhatsAppButton';
+import { ContactDrawerProvider } from '@/components/contact/ContactDrawerContext';
+import { QuickContactDrawer } from '@/components/contact/QuickContactDrawer';
+import { SmoothScrollProvider } from '@/components/motion/SmoothScrollProvider';
+import { PointerAura } from '@/components/motion/PointerAura';
 
 interface SiteShellProps {
   children: React.ReactNode;
@@ -29,7 +33,9 @@ export function SiteShell({
   }
 
   return (
-    <>
+    <ContactDrawerProvider>
+      <SmoothScrollProvider />
+      <PointerAura />
       <SiteHeader />
       <div className="flex-1">{children}</div>
       <SiteFooter instagramUrl={instagramUrl} linkedinUrl={linkedinUrl} />
@@ -37,6 +43,10 @@ export function SiteShell({
         whatsappNumber={whatsappNumber}
         whatsappPrefill={whatsappPrefill}
       />
-    </>
+      <QuickContactDrawer
+        whatsappNumber={whatsappNumber}
+        whatsappPrefill={whatsappPrefill}
+      />
+    </ContactDrawerProvider>
   );
 }

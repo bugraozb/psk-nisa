@@ -68,7 +68,7 @@ const components: PortableTextComponents = {
       <blockquote
         className="my-7 border-l-2 pl-5 italic"
         style={{
-          borderColor: 'var(--accent-olive)',
+          borderColor: 'var(--accent-botanical)',
           color: 'var(--text-secondary)',
         }}
       >

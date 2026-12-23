@@ -6,10 +6,10 @@ import {
   CalmReveal,
   StaggerGroup,
   StaggerItem,
-  TactileCard,
   TactileLinkButton,
 } from '@/components/motion/MotionPrimitives';
 import { HeroOrganicFrame } from '@/components/svg/OrganicShapes';
+import { PageBanner } from '@/components/layout/PageBanner';
 import { getSiteSettings } from '@/sanity/queries';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 
@@ -33,16 +33,22 @@ export default async function AboutPage() {
   const whatsapp = buildWhatsAppHref(settings.whatsappNumber, settings.whatsappPrefill);
 
   return (
-    <main id="icerik" className="py-14 md:py-20">
-      <div className="editorial-container">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+    <main id="icerik">
+      <PageBanner
+        italicNote="Hacettepe Üniversitesi Klinik Psikoloji — Türk Psikologlar Derneği Üyesi"
+        title={ABOUT_CONTENT.title}
+        description={ABOUT_CONTENT.intro}
+      />
+
+      <div className="editorial-container py-16 md:py-24">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
           <CalmReveal className="relative lg:sticky lg:top-28 lg:self-start">
-            <HeroOrganicFrame className="pointer-events-none absolute -inset-4 h-[calc(100%+2rem)] w-[calc(100%+2rem)]" />
+            <HeroOrganicFrame className="pointer-events-none absolute -inset-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)]" />
             <div
-              className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border-2"
+              className="arch-frame relative aspect-[4/4.9] w-full overflow-hidden border"
               style={{
-                borderColor: 'var(--surface-card)',
-                boxShadow: 'var(--shadow-elevated)',
+                borderColor: 'var(--border-strong)',
+                boxShadow: 'var(--shadow-subtle)',
                 backgroundColor: 'var(--surface-subtle)',
               }}
             >
@@ -51,60 +57,52 @@ export default async function AboutPage() {
                 alt="Klinik Psikolog Nisanur Aygün portre fotoğrafı"
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 38vw"
+                sizes="(max-width: 1024px) 100vw, 34vw"
                 className="object-cover object-top"
               />
             </div>
 
             <div
-              className="relative mt-6 rounded-2xl border p-5 text-sm"
+              className="mt-6 rounded-xl p-6 text-sm"
               style={{
-                backgroundColor: 'var(--color-parchment)',
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--color-oxblood)',
+                backgroundColor: 'var(--surface-sage)',
+                color: 'var(--color-forest)',
               }}
             >
-              <p className="font-semibold">Türk Psikologlar Derneği Üyesi</p>
-              <p className="mt-1 opacity-90">
-                Hacettepe Üniversitesi Klinik Psikoloji • BDT Yönelimli Yetişkin Psikoterapisi
+              <p className="font-semibold">Çankaya, Ankara &amp; Online</p>
+              <p className="mt-1.5 leading-relaxed">
+                Yetişkin bireysel psikoterapi çalışmaları Bilişsel Davranışçı Terapi (BDT)
+                yönelimiyle yürütülmektedir.
               </p>
             </div>
           </CalmReveal>
 
           <div className="min-w-0">
-            <h1 className="text-4xl font-medium leading-tight md:text-5xl">
-              {ABOUT_CONTENT.title}
-            </h1>
-            <p
-              className="prose-measure mt-5 text-lg leading-relaxed"
-              style={{ color: 'var(--text-secondary)' }}
+            <div
+              className="prose-measure space-y-5 text-base leading-[1.85] md:text-[1.0625rem]"
+              style={{ color: 'var(--text-primary)' }}
             >
-              {ABOUT_CONTENT.intro}
-            </p>
-
-            <div className="prose-measure mt-8 space-y-5 text-base leading-[1.8]" style={{ color: 'var(--text-primary)' }}>
               {ABOUT_CONTENT.biographyParagraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 24)}>{paragraph}</p>
               ))}
             </div>
 
-            <section className="mt-12">
-              <h2 className="text-2xl font-medium md:text-3xl">Eğitim</h2>
-              <StaggerGroup className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {ABOUT_CONTENT.education.map((edu, idx) => (
+            <section className="mt-14">
+              <h2 className="text-3xl font-light">Eğitim</h2>
+              <StaggerGroup className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                {ABOUT_CONTENT.education.map((edu) => (
                   <StaggerItem key={edu.title}>
-                    <TactileCard
-                      className="h-full rounded-2xl border p-6"
-                      style={{
-                        backgroundColor: 'var(--surface-card)',
-                        borderColor: 'var(--border-subtle)',
-                        borderTopWidth: '3px',
-                        borderTopColor:
-                          idx === 0 ? 'var(--color-sienna)' : 'var(--color-olive)',
-                        boxShadow: 'var(--shadow-subtle)',
-                      }}
+                    <div
+                      className="h-full border-t pt-5"
+                      style={{ borderColor: 'var(--border-strong)' }}
                     >
-                      <p className="text-lg font-medium" style={{ color: 'var(--text-heading)' }}>
+                      <p
+                        className="text-xl font-normal"
+                        style={{
+                          fontFamily: 'var(--font-display), Georgia, serif',
+                          color: 'var(--text-heading)',
+                        }}
+                      >
                         {edu.title}
                       </p>
                       <p
@@ -119,48 +117,43 @@ export default async function AboutPage() {
                       >
                         {edu.note}
                       </p>
-                    </TactileCard>
+                    </div>
                   </StaggerItem>
                 ))}
               </StaggerGroup>
             </section>
 
-            <section className="mt-12">
-              <h2 className="text-2xl font-medium md:text-3xl">Terapi eğitimleri ve süpervizyon</h2>
-              <ul className="mt-5 space-y-3 text-base leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+            <section className="mt-14">
+              <h2 className="text-3xl font-light">Terapi eğitimleri ve süpervizyon</h2>
+              <ul
+                className="mt-5 divide-y border-t text-base leading-relaxed"
+                style={{
+                  borderColor: 'var(--border-strong)',
+                  color: 'var(--text-primary)',
+                }}
+              >
                 {ABOUT_CONTENT.trainingsAndSupervision.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-3 rounded-xl border px-5 py-4"
-                    style={{
-                      backgroundColor: 'var(--surface-subtle)',
-                      borderColor: 'var(--border-subtle)',
-                    }}
+                    className="py-4"
+                    style={{ borderColor: 'var(--border-subtle)' }}
                   >
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-2 w-2 shrink-0 rounded-full"
-                      style={{ backgroundColor: 'var(--color-sienna)' }}
-                    />
-                    <span>{item}</span>
+                    {item}
                   </li>
                 ))}
               </ul>
             </section>
 
-            <section className="mt-12">
-              <h2 className="text-2xl font-medium md:text-3xl">Akademik ve araştırma deneyimi</h2>
-              <div className="mt-5 space-y-4">
+            <section className="mt-14">
+              <h2 className="text-3xl font-light">Akademik ve araştırma deneyimi</h2>
+              <div className="mt-5 space-y-6">
                 {ABOUT_CONTENT.researchAndAcademic.map((item) => (
                   <div
                     key={item.title}
-                    className="rounded-2xl border p-6"
-                    style={{
-                      backgroundColor: 'var(--surface-card)',
-                      borderColor: 'var(--border-subtle)',
-                    }}
+                    className="rounded-xl p-6"
+                    style={{ backgroundColor: 'var(--surface-subtle)' }}
                   >
-                    <h3 className="text-lg font-medium">{item.title}</h3>
+                    <h3 className="text-xl font-normal">{item.title}</h3>
                     <p
                       className="prose-measure mt-2 text-sm leading-relaxed md:text-base"
                       style={{ color: 'var(--text-secondary)' }}
@@ -172,37 +165,35 @@ export default async function AboutPage() {
               </div>
             </section>
 
-            <section className="mt-12">
-              <h2 className="text-2xl font-medium md:text-3xl">Gönüllü çalışmalar ve mesleki üyelik</h2>
-              <ul className="mt-5 space-y-3 text-base leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+            <section className="mt-14">
+              <h2 className="text-3xl font-light">Gönüllü çalışmalar ve mesleki üyelik</h2>
+              <ul
+                className="mt-5 divide-y border-t text-base leading-relaxed"
+                style={{
+                  borderColor: 'var(--border-strong)',
+                  color: 'var(--text-primary)',
+                }}
+              >
                 {ABOUT_CONTENT.volunteeringAndMembership.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-3 rounded-xl border px-5 py-4"
-                    style={{
-                      backgroundColor: 'var(--surface-card)',
-                      borderColor: 'var(--border-subtle)',
-                    }}
+                    className="py-4"
+                    style={{ borderColor: 'var(--border-subtle)' }}
                   >
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-2 w-2 shrink-0 rounded-full"
-                      style={{ backgroundColor: 'var(--color-olive)' }}
-                    />
-                    <span>{item}</span>
+                    {item}
                   </li>
                 ))}
               </ul>
             </section>
 
-            <div className="mt-12 flex flex-wrap gap-3.5">
+            <div className="mt-12 flex flex-wrap gap-4">
               <TactileLinkButton href="/iletisim" variant="primary">
                 İlk Değerlendirme Talebi
               </TactileLinkButton>
               <TactileLinkButton
                 href={whatsapp.href}
                 external={whatsapp.isExternal}
-                variant="ochre"
+                variant="gold"
               >
                 WhatsApp&apos;tan Yazın
               </TactileLinkButton>

@@ -6,6 +6,7 @@ import { buildWhatsAppHref } from '@/lib/whatsapp';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { CalmReveal, TactileLinkButton } from '@/components/motion/MotionPrimitives';
 import { SocialLinks } from '@/components/layout/SocialLinks';
+import { PageBanner } from '@/components/layout/PageBanner';
 
 export const revalidate = 60;
 
@@ -26,17 +27,15 @@ export default async function ContactPage() {
   const whatsapp = buildWhatsAppHref(settings.whatsappNumber, settings.whatsappPrefill);
 
   return (
-    <main id="icerik" className="py-14 md:py-20">
-      <div className="editorial-container">
-        <div className="max-w-2xl">
-          <h1 className="text-4xl font-medium leading-tight md:text-5xl">İletişim</h1>
-          <p className="mt-4 text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            Ankara’da yüz yüze veya online ilk değerlendirme seansı planlamak için WhatsApp’tan
-            yazabilir ya da iletişim formunu kullanabilirsiniz.
-          </p>
-        </div>
+    <main id="icerik">
+      <PageBanner
+        italicNote="İlk Değerlendirme Seansı"
+        title="İletişim"
+        description="Ankara Çankaya’da yüz yüze veya online ilk değerlendirme seansı planlamak için WhatsApp’tan yazabilir ya da iletişim formunu kullanabilirsiniz."
+      />
 
-        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className="editorial-container py-14 md:py-20">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <CalmReveal className="space-y-6 lg:col-span-5">
             <div
               className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border"
@@ -46,8 +45,8 @@ export default async function ContactPage() {
               }}
             >
               <Image
-                src="/images/4.jpeg"
-                alt="Masa saatinin üzerinden geçen prizma ışığı"
+                src="/images/editorial-botanical-study.jpg"
+                alt="Gün ışığı altında açık defter ve pirinç kalem"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
@@ -55,14 +54,11 @@ export default async function ContactPage() {
             </div>
 
             <div
-              className="rounded-2xl border p-7"
-              style={{
-                backgroundColor: 'var(--color-parchment)',
-                borderColor: 'var(--border-subtle)',
-              }}
+              className="rounded-2xl p-7"
+              style={{ backgroundColor: 'var(--surface-sage)' }}
             >
-              <h2 className="text-2xl font-medium">WhatsApp ile hızlı iletişim</h2>
-              <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              <h2 className="text-2xl font-normal">WhatsApp ile hızlı iletişim</h2>
+              <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
                 Uygun gün ve saatler hakkında doğrudan mesaj göndermek isterseniz WhatsApp hattını
                 kullanabilirsiniz.
               </p>
@@ -110,7 +106,7 @@ export default async function ContactPage() {
                   <a
                     href={`mailto:${settings.contactEmail}`}
                     className="underline underline-offset-4"
-                    style={{ color: 'var(--accent-primary)' }}
+                    style={{ color: 'var(--accent-primary-hover)' }}
                   >
                     {settings.contactEmail}
                   </a>

@@ -2,12 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import type { BlogPostSummary } from '@/sanity/queries';
-import {
-  CalmReveal,
-  StaggerGroup,
-  StaggerItem,
-  TactileCard,
-} from '@/components/motion/MotionPrimitives';
+import { CalmReveal } from '@/components/motion/MotionPrimitives';
 
 function formatTurkishDate(isoDate: string): string {
   try {
@@ -21,112 +16,141 @@ function formatTurkishDate(isoDate: string): string {
   }
 }
 
-const FALLBACK_COVERS = ['/images/3.jpeg', '/images/4.jpeg', '/images/6.jpeg'];
-
 export function LatestPostsSection({ posts }: { posts: BlogPostSummary[] }) {
-  const recent = posts.slice(0, 3);
+  const [featured, ...rest] = posts.slice(0, 4);
+
+  if (!featured) return null;
 
   return (
-    <section className="py-16 md:py-24">
+    <section className="py-20 md:py-28">
       <div className="editorial-container">
-        <CalmReveal>
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <h2 className="text-3xl font-medium leading-tight md:text-4xl">
-                Blog
-              </h2>
-              <p className="mt-3 max-w-xl text-base" style={{ color: 'var(--text-secondary)' }}>
-                Yetişkin psikoterapisi, kaygı ve ilişkiler üzerine güncel değerlendirmeler.
-              </p>
-            </div>
-            <Link
-              href="/yazilar"
-              className="inline-flex min-h-[44px] items-center text-sm font-semibold underline underline-offset-4 hover:decoration-2"
-              style={{ color: 'var(--accent-primary-hover)' }}
-            >
-              Tüm blog yazıları
-            </Link>
+        <CalmReveal className="flex flex-col justify-between gap-4 pb-10 sm:flex-row sm:items-end md:pb-12">
+          <div>
+            <h2 className="text-3xl font-light leading-tight sm:text-4xl lg:text-[2.85rem]">
+              Blog
+            </h2>
+            <p className="mt-3 max-w-xl text-base" style={{ color: 'var(--text-secondary)' }}>
+              Yetişkin psikoterapisi, BDT, kaygı ve ilişkiler üzerine güncel değerlendirmeler.
+            </p>
           </div>
+          <Link
+            href="/yazilar"
+            className="inline-flex min-h-[44px] items-center text-sm font-semibold underline underline-offset-4 hover:decoration-2"
+            style={{ color: 'var(--accent-primary-hover)' }}
+          >
+            Tüm blog yazıları
+          </Link>
         </CalmReveal>
 
-        <StaggerGroup className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-3">
-          {recent.map((post, idx) => {
-            const coverSrc = post.coverImageUrl || FALLBACK_COVERS[idx % FALLBACK_COVERS.length];
-            const coverAlt = post.coverImageAlt || post.title;
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Featured Magazine Lead Story */}
+          <CalmReveal className="lg:col-span-7">
+            <article className="group">
+              <Link
+                href={`/yazilar/${featured.slug}`}
+                className="relative block aspect-[16/10] w-full overflow-hidden rounded-2xl border"
+                style={{ borderColor: 'var(--border-subtle)' }}
+              >
+                <Image
+                  src={featured.coverImageUrl || '/images/editorial-botanical-study.jpg'}
+                  alt={featured.coverImageAlt || featured.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 56vw"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+              </Link>
 
-            return (
-              <StaggerItem key={post.slug}>
-                <TactileCard
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border"
-                  style={{
-                    backgroundColor: 'var(--surface-card)',
-                    borderColor: 'var(--border-subtle)',
-                    boxShadow: 'var(--shadow-subtle)',
-                  }}
-                >
-                  <Link
-                    href={`/yazilar/${post.slug}`}
-                    className="relative block aspect-[16/10] w-full overflow-hidden"
+              <div className="mt-6 flex flex-wrap items-center gap-4 text-xs">
+                {featured.category && (
+                  <span
+                    className="font-semibold"
+                    style={{ color: 'var(--accent-botanical-text)' }}
                   >
-                    <Image
-                      src={coverSrc}
-                      alt={coverAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
-                  </Link>
+                    {featured.category.title}
+                  </span>
+                )}
+                <time dateTime={featured.publishedAt} style={{ color: 'var(--text-secondary)' }}>
+                  {formatTurkishDate(featured.publishedAt)}
+                </time>
+                <span style={{ color: 'var(--text-secondary)' }}>
+                  {featured.readingTimeMinutes} dk okuma
+                </span>
+              </div>
 
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      {post.category && (
-                        <span
-                          className="rounded-full px-2.5 py-1 font-medium"
-                          style={{
-                            backgroundColor: 'var(--color-parchment)',
-                            color: 'var(--color-oxblood)',
-                          }}
-                        >
-                          {post.category.title}
-                        </span>
-                      )}
-                      <span style={{ color: 'var(--text-secondary)' }}>
-                        {post.readingTimeMinutes} dk okuma
-                      </span>
-                    </div>
+              <h3 className="mt-3 text-2xl font-normal leading-snug sm:text-3xl">
+                <Link
+                  href={`/yazilar/${featured.slug}`}
+                  className="transition-colors hover:underline underline-offset-4"
+                  style={{ color: 'var(--text-heading)' }}
+                >
+                  {featured.title}
+                </Link>
+              </h3>
 
-                    <h3 className="mt-3 text-xl font-medium leading-snug">
-                      <Link
-                        href={`/yazilar/${post.slug}`}
-                        className="hover:underline underline-offset-4"
-                        style={{ color: 'var(--text-heading)' }}
+              <p
+                className="prose-measure mt-3 text-base leading-relaxed"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                {featured.excerpt}
+              </p>
+            </article>
+          </CalmReveal>
+
+          {/* Editorial Literary Index Stack */}
+          <CalmReveal
+            delay={0.08}
+            className="border-t lg:col-span-5"
+          >
+            <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+              {rest.map((post) => (
+                <article
+                  key={post.slug}
+                  className="py-6 first:pt-5"
+                  style={{ borderColor: 'var(--border-subtle)' }}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    {post.category && (
+                      <span
+                        className="font-semibold"
+                        style={{ color: 'var(--accent-botanical-text)' }}
                       >
-                        {post.title}
-                      </Link>
-                    </h3>
-
-                    <p
-                      className="mt-2.5 flex-1 text-sm leading-relaxed"
-                      style={{ color: 'var(--text-secondary)' }}
-                    >
-                      {post.excerpt}
-                    </p>
-
-                    <div
-                      className="mt-5 border-t pt-3.5 text-xs"
-                      style={{
-                        borderColor: 'var(--border-subtle)',
-                        color: 'var(--text-secondary)',
-                      }}
-                    >
-                      <time dateTime={post.publishedAt}>{formatTurkishDate(post.publishedAt)}</time>
-                    </div>
+                        {post.category.title}
+                      </span>
+                    )}
+                    <span style={{ color: 'var(--text-secondary)' }}>
+                      {post.readingTimeMinutes} dk okuma
+                    </span>
                   </div>
-                </TactileCard>
-              </StaggerItem>
-            );
-          })}
-        </StaggerGroup>
+
+                  <h3 className="mt-2 text-xl font-normal leading-snug">
+                    <Link
+                      href={`/yazilar/${post.slug}`}
+                      className="transition-colors hover:underline underline-offset-4"
+                      style={{ color: 'var(--text-heading)' }}
+                    >
+                      {post.title}
+                    </Link>
+                  </h3>
+
+                  <p
+                    className="mt-2 line-clamp-2 text-sm leading-relaxed"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    {post.excerpt}
+                  </p>
+
+                  <time
+                    dateTime={post.publishedAt}
+                    className="mt-3 block text-xs"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    {formatTurkishDate(post.publishedAt)}
+                  </time>
+                </article>
+              ))}
+            </div>
+          </CalmReveal>
+        </div>
       </div>
     </section>
   );

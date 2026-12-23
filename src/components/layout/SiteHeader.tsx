@@ -36,30 +36,25 @@ export function SiteHeader() {
     <>
       <ScrollProgressBar />
       <header
-        className="sticky top-0 z-40 border-b backdrop-blur-md"
+        className="dark-surface sticky top-0 z-40 border-b backdrop-blur-md"
         style={{
-          backgroundColor: 'rgba(250, 246, 238, 0.92)',
-          borderColor: 'var(--border-subtle)',
+          backgroundColor: 'var(--surface-header-glass)',
+          borderColor: 'var(--border-on-dark)',
         }}
       >
-        <div className="editorial-container flex h-20 items-center justify-between gap-6">
+        <div className="editorial-container flex h-[74px] items-center justify-between gap-6">
           <Link
             href="/"
-            className="flex items-center gap-2.5 text-2xl font-medium tracking-tight"
+            className="text-[1.65rem] font-normal tracking-tight transition-opacity hover:opacity-90"
             style={{
               fontFamily: 'var(--font-display), Georgia, serif',
-              color: 'var(--text-heading)',
+              color: 'var(--text-on-dark)',
             }}
           >
-            <span
-              aria-hidden="true"
-              className="h-2.5 w-2.5 rounded-full"
-              style={{ backgroundColor: 'var(--color-sienna)' }}
-            />
             Nisanur Aygün
           </Link>
 
-          <nav aria-label="Ana menü" className="hidden items-center gap-2 md:flex">
+          <nav aria-label="Ana menü" className="hidden items-center gap-7 md:flex">
             {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.href || pathname?.startsWith(`${item.href}/`);
               return (
@@ -67,20 +62,20 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className="relative rounded-md px-3.5 py-2 text-sm font-medium underline-offset-4 hover:underline"
+                  className="relative py-2 text-sm font-medium transition-colors duration-150"
                   style={{
-                    color: isActive ? 'var(--accent-primary-hover)' : 'var(--text-primary)',
+                    color: isActive ? 'var(--color-gold)' : 'var(--text-on-dark)',
                   }}
                 >
+                  {item.label}
                   {isActive && !prefersReduced && (
                     <motion.span
-                      layoutId="active-nav-pill"
-                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-md"
-                      style={{ backgroundColor: 'var(--color-parchment)' }}
+                      layoutId="active-nav-underline"
+                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute bottom-0 left-0 right-0 h-[1.5px]"
+                      style={{ backgroundColor: 'var(--color-gold)' }}
                     />
                   )}
-                  {item.label}
                 </Link>
               );
             })}
@@ -89,11 +84,10 @@ export function SiteHeader() {
           <div className="hidden md:block">
             <Link
               href="/iletisim"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.97]"
+              className="inline-flex min-h-[42px] items-center justify-center rounded-md px-5 py-2 text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.97]"
               style={{
-                backgroundColor: 'var(--button-primary-bg)',
-                color: 'var(--button-primary-text)',
-                boxShadow: 'var(--shadow-subtle)',
+                backgroundColor: 'var(--color-gold)',
+                color: 'var(--color-forest)',
               }}
             >
               İletişime Geç
@@ -106,11 +100,11 @@ export function SiteHeader() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border md:hidden"
             style={{
-              borderColor: 'var(--border-strong)',
-              color: 'var(--text-heading)',
-              backgroundColor: 'var(--surface-card)',
+              borderColor: 'var(--border-on-dark-strong)',
+              color: 'var(--text-on-dark)',
+              backgroundColor: 'var(--surface-dark-pill)',
             }}
           >
             {mobileOpen ? (
@@ -140,11 +134,11 @@ export function SiteHeader() {
             id="mobile-nav-drawer"
             className="border-t px-5 py-6 md:hidden"
             style={{
-              backgroundColor: 'var(--surface-page)',
-              borderColor: 'var(--border-subtle)',
+              backgroundColor: 'var(--surface-inverse-deep)',
+              borderColor: 'var(--border-on-dark)',
             }}
           >
-            <nav aria-label="Mobil menü" className="flex flex-col gap-3">
+            <nav aria-label="Mobil menü" className="flex flex-col gap-2">
               {NAV_ITEMS.map((item) => {
                 const isActive = pathname === item.href || pathname?.startsWith(`${item.href}/`);
                 return (
@@ -153,10 +147,10 @@ export function SiteHeader() {
                     href={item.href}
                     aria-current={isActive ? 'page' : undefined}
                     onClick={() => setMobileOpen(false)}
-                    className="flex min-h-[44px] items-center rounded-md px-3 text-base font-medium"
+                    className="flex min-h-[48px] items-center border-b text-base font-medium"
                     style={{
-                      color: isActive ? 'var(--accent-primary-hover)' : 'var(--text-primary)',
-                      backgroundColor: isActive ? 'var(--color-parchment)' : 'transparent',
+                      color: isActive ? 'var(--color-gold)' : 'var(--text-on-dark)',
+                      borderColor: 'var(--border-on-dark)',
                     }}
                   >
                     {item.label}
@@ -166,10 +160,10 @@ export function SiteHeader() {
               <Link
                 href="/iletisim"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex min-h-[44px] items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold"
+                className="mt-4 inline-flex min-h-[48px] items-center justify-center rounded-md px-5 py-3 text-sm font-semibold"
                 style={{
-                  backgroundColor: 'var(--button-primary-bg)',
-                  color: 'var(--button-primary-text)',
+                  backgroundColor: 'var(--color-gold)',
+                  color: 'var(--color-forest)',
                 }}
               >
                 İletişime Geç

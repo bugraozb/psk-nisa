@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getCategories, getPosts } from '@/sanity/queries';
+import { PageBanner } from '@/components/layout/PageBanner';
 
 export const revalidate = 60;
 
@@ -52,57 +53,54 @@ export default async function BlogListPage({
     : rawPosts;
 
   return (
-    <main id="icerik" className="py-14 md:py-20">
-      <div className="editorial-container">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <h1 className="text-4xl font-medium leading-tight md:text-5xl">Blog</h1>
-            <p className="mt-4 text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Psikoterapi süreci, BDT, kaygı, duygu düzenleme ve yetişkin ilişkileri üzerine notlar.
-            </p>
-          </div>
-
-          <form
-            action="/yazilar"
-            method="GET"
-            role="search"
-            className="flex w-full max-w-md items-center gap-2"
+    <main id="icerik">
+      <PageBanner
+        italicNote="Okuma ve Farkındalık Notları"
+        title="Blog"
+        description="Psikoterapi süreci, Bilişsel Davranışçı Terapi (BDT), kaygı, duygu düzenleme ve yetişkin ilişkileri üzerine yazılar."
+      >
+        <form
+          action="/yazilar"
+          method="GET"
+          role="search"
+          className="flex w-full max-w-md items-center gap-2"
+        >
+          {activeCategory && <input type="hidden" name="kategori" value={activeCategory} />}
+          <label htmlFor="blog-search-input" className="sr-only">
+            Blog yazılarında ara
+          </label>
+          <input
+            id="blog-search-input"
+            name="q"
+            type="search"
+            defaultValue={searchQuery}
+            placeholder="Yazılarda ara (örn. kaygı, sınır)..."
+            className="min-h-[46px] w-full rounded-md border px-4 py-2 text-sm"
+            style={{
+              backgroundColor: 'var(--surface-page)',
+              borderColor: 'var(--border-on-dark-strong)',
+              color: 'var(--text-primary)',
+            }}
+          />
+          <button
+            type="submit"
+            className="inline-flex min-h-[46px] shrink-0 items-center justify-center rounded-md px-5 py-2 text-sm font-semibold"
+            style={{
+              backgroundColor: 'var(--color-gold)',
+              color: 'var(--color-forest)',
+            }}
           >
-            {activeCategory && <input type="hidden" name="kategori" value={activeCategory} />}
-            <label htmlFor="blog-search-input" className="sr-only">
-              Blog yazılarında ara
-            </label>
-            <input
-              id="blog-search-input"
-              name="q"
-              type="search"
-              defaultValue={searchQuery}
-              placeholder="Yazılarda ara (örn. kaygı, sınır)..."
-              className="min-h-[44px] w-full rounded-lg border px-4 py-2 text-sm"
-              style={{
-                backgroundColor: 'var(--input-bg)',
-                borderColor: 'var(--input-border)',
-                color: 'var(--input-text)',
-              }}
-            />
-            <button
-              type="submit"
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold"
-              style={{
-                backgroundColor: 'var(--button-primary-bg)',
-                color: 'var(--button-primary-text)',
-              }}
-            >
-              Ara
-            </button>
-          </form>
-        </div>
+            Ara
+          </button>
+        </form>
+      </PageBanner>
 
-        <nav aria-label="Yazı kategorileri" className="mt-8 flex flex-wrap items-center gap-2.5">
+      <div className="editorial-container py-14 md:py-20">
+        <nav aria-label="Yazı kategorileri" className="flex flex-wrap items-center gap-2.5">
           <Link
             href={searchQuery ? `/yazilar?q=${encodeURIComponent(searchQuery)}` : '/yazilar'}
             aria-current={!activeCategory ? 'page' : undefined}
-            className="inline-flex min-h-[40px] items-center rounded-md border px-4 py-2 text-sm font-medium transition-opacity hover:opacity-85"
+            className="inline-flex min-h-[40px] items-center rounded-md border px-4 py-2 text-sm font-medium transition-colors"
             style={{
               backgroundColor: !activeCategory ? 'var(--surface-inverse)' : 'transparent',
               color: !activeCategory ? 'var(--text-on-dark)' : 'var(--text-primary)',
@@ -119,7 +117,7 @@ export default async function BlogListPage({
                 key={cat.slug}
                 href={`/yazilar?kategori=${encodeURIComponent(cat.slug)}${querySuffix}`}
                 aria-current={isSelected ? 'page' : undefined}
-                className="inline-flex min-h-[40px] items-center rounded-md border px-4 py-2 text-sm font-medium transition-opacity hover:opacity-85"
+                className="inline-flex min-h-[40px] items-center rounded-md border px-4 py-2 text-sm font-medium transition-colors"
                 style={{
                   backgroundColor: isSelected ? 'var(--surface-inverse)' : 'transparent',
                   color: isSelected ? 'var(--text-on-dark)' : 'var(--text-primary)',
@@ -149,7 +147,7 @@ export default async function BlogListPage({
               borderColor: 'var(--border-subtle)',
             }}
           >
-            <h2 className="text-2xl font-medium">
+            <h2 className="text-2xl font-normal">
               {searchQuery
                 ? `“${searchQuery}” için eşleşen yazı bulunamadı.`
                 : 'Bu kategoride henüz yazı bulunmuyor.'}
@@ -160,7 +158,7 @@ export default async function BlogListPage({
             <div className="mt-6">
               <Link
                 href="/yazilar"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-md px-5 py-2.5 text-sm font-medium"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-md px-5 py-2.5 text-sm font-semibold"
                 style={{
                   backgroundColor: 'var(--button-primary-bg)',
                   color: 'var(--button-primary-text)',
@@ -171,11 +169,11 @@ export default async function BlogListPage({
             </div>
           </div>
         ) : (
-          <div className="mt-12 divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+          <div className="mt-12 divide-y border-t" style={{ borderColor: 'var(--border-strong)' }}>
             {posts.map((post) => (
               <article
                 key={post.slug}
-                className="grid grid-cols-1 gap-5 py-8 md:grid-cols-12 md:items-start"
+                className="grid grid-cols-1 gap-5 py-9 md:grid-cols-12 md:items-start"
                 style={{ borderColor: 'var(--border-subtle)' }}
               >
                 <div className="text-sm md:col-span-3" style={{ color: 'var(--text-secondary)' }}>
@@ -186,13 +184,13 @@ export default async function BlogListPage({
                 <div className="md:col-span-9">
                   {post.category && (
                     <p
-                      className="text-xs font-medium"
-                      style={{ color: 'var(--accent-olive-text)' }}
+                      className="text-xs font-semibold"
+                      style={{ color: 'var(--accent-botanical-text)' }}
                     >
                       {post.category.title}
                     </p>
                   )}
-                  <h2 className="mt-1 text-2xl font-medium leading-snug md:text-3xl">
+                  <h2 className="mt-1.5 text-2xl font-normal leading-snug md:text-3xl">
                     <Link
                       href={`/yazilar/${post.slug}`}
                       className="hover:underline underline-offset-4"

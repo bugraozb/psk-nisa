@@ -210,9 +210,9 @@ export function ContactForm() {
           role="alert"
           className="mt-5 rounded-md border px-4 py-3 text-sm"
           style={{
-            borderColor: 'var(--color-oxblood)',
+            borderColor: 'var(--accent-primary-hover)',
             backgroundColor: 'var(--surface-subtle)',
-            color: 'var(--color-oxblood)',
+            color: 'var(--accent-primary-hover)',
           }}
         >
           {feedback}
@@ -224,7 +224,7 @@ export function ContactForm() {
           role="status"
           className="mt-5 rounded-md border px-4 py-3 text-sm"
           style={{
-            borderColor: 'var(--accent-olive)',
+            borderColor: 'var(--accent-botanical)',
             backgroundColor: 'var(--surface-subtle)',
             color: 'var(--text-primary)',
           }}

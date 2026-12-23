@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   motion,
@@ -8,6 +8,7 @@ import {
   useReducedMotion,
   useScroll,
   useSpring,
+  useMotionValue,
 } from 'motion/react';
 
 export function ScrollProgressBar() {
@@ -15,7 +16,7 @@ export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
-    damping: 28,
+    damping: 30,
     restDelta: 0.001,
   });
 
@@ -28,10 +29,54 @@ export function ScrollProgressBar() {
         scaleX,
         transformOrigin: '0% 50%',
         background:
-          'linear-gradient(90deg, var(--color-sienna) 0%, var(--color-ochre) 55%, var(--color-olive) 100%)',
+          'linear-gradient(90deg, var(--color-gold) 0%, var(--color-terracotta) 55%, var(--color-eucalyptus) 100%)',
       }}
-      className="fixed left-0 right-0 top-0 z-50 h-[3px]"
+      className="fixed left-0 right-0 top-0 z-50 h-[2.5px]"
     />
+  );
+}
+
+interface MaskedHeadlineProps {
+  lines: string[];
+  className?: string;
+  style?: React.CSSProperties;
+}
+
+export function MaskedHeadline({ lines, className = '', style }: MaskedHeadlineProps) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return (
+      <h1 className={className} style={style}>
+        {lines.map((line, i) => (
+          <span key={line} className="block">
+            {line}
+            {i < lines.length - 1 ? ' ' : ''}
+          </span>
+        ))}
+      </h1>
+    );
+  }
+
+  return (
+    <h1 className={className} style={style}>
+      {lines.map((line, idx) => (
+        <span key={line} className="block overflow-hidden pb-[0.08em]">
+          <motion.span
+            className="block"
+            initial={{ y: '36%', opacity: 0.72 }}
+            animate={{ y: '0%', opacity: 1 }}
+            transition={{
+              duration: 0.85,
+              delay: idx * 0.11,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+          >
+            {line}
+          </motion.span>
+        </span>
+      ))}
+    </h1>
   );
 }
 
@@ -42,7 +87,7 @@ interface CalmRevealProps {
   y?: number;
 }
 
-export function CalmReveal({ children, className = '', delay = 0, y = 20 }: CalmRevealProps) {
+export function CalmReveal({ children, className = '', delay = 0, y = 24 }: CalmRevealProps) {
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
@@ -51,10 +96,10 @@ export function CalmReveal({ children, className = '', delay = 0, y = 20 }: Calm
 
   return (
     <motion.div
-      initial={{ opacity: 0.9, y }}
+      initial={{ opacity: 0.86, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.72, delay, ease: [0.16, 1, 0.3, 1] }}
       className={className}
     >
       {children}
@@ -109,11 +154,11 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0.85, y: 18 },
+        hidden: { opacity: 0.84, y: 18 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+          transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
         },
       }}
       className={className}
@@ -145,7 +190,7 @@ export function TactileCard({
   return (
     <motion.div
       whileHover={{ y: -4 }}
-      transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+      transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
       className={className}
       style={style}
     >
@@ -161,14 +206,6 @@ export interface DisclosureItem {
   detail?: string;
 }
 
-const ACCENT_CYCLE = [
-  'var(--color-sienna)',
-  'var(--color-olive)',
-  'var(--color-ochre)',
-  'var(--color-oxblood)',
-  'var(--color-sienna)',
-];
-
 interface TactileDisclosureProps {
   items: DisclosureItem[];
 }
@@ -178,21 +215,17 @@ export function TactileDisclosure({ items }: TactileDisclosureProps) {
   const prefersReduced = useReducedMotion();
 
   return (
-    <div className="space-y-3">
-      {items.map((item, idx) => {
+    <div className="border-t" style={{ borderColor: 'var(--border-strong)' }}>
+      {items.map((item) => {
         const isOpen = openId === item.id;
         const panelId = `disclosure-panel-${item.id}`;
-        const accent = ACCENT_CYCLE[idx % ACCENT_CYCLE.length];
 
         return (
-          <motion.div
+          <div
             key={item.id}
-            layout={!prefersReduced}
-            className="overflow-hidden rounded-xl border transition-colors duration-200"
+            className="border-b transition-colors duration-200"
             style={{
-              backgroundColor: isOpen ? 'var(--surface-card)' : 'var(--surface-subtle)',
-              borderColor: isOpen ? accent : 'var(--border-subtle)',
-              boxShadow: isOpen ? 'var(--shadow-subtle)' : 'none',
+              borderColor: isOpen ? 'var(--color-terracotta)' : 'var(--border-subtle)',
             }}
           >
             <button
@@ -200,47 +233,32 @@ export function TactileDisclosure({ items }: TactileDisclosureProps) {
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => setOpenId(isOpen ? null : item.id)}
-              className="group flex w-full items-center justify-between gap-4 rounded-xl px-5 py-5 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 md:px-6"
+              className="group flex w-full items-center justify-between gap-6 py-6 text-left focus-visible:outline-2 focus-visible:-outline-offset-2"
             >
-              <span className="flex items-center gap-3.5">
-                <span
-                  aria-hidden="true"
-                  className="h-2.5 w-2.5 shrink-0 rounded-full transition-transform duration-200"
-                  style={{
-                    backgroundColor: accent,
-                    transform: isOpen ? 'scale(1.25)' : 'scale(1)',
-                  }}
-                />
-                <span
-                  className="text-xl font-medium md:text-2xl"
-                  style={{
-                    fontFamily: 'var(--font-display), Georgia, serif',
-                    color: 'var(--text-heading)',
-                  }}
-                >
-                  {item.title}
-                </span>
+              <span
+                className="text-xl font-normal leading-snug transition-colors duration-200 md:text-[1.75rem]"
+                style={{
+                  fontFamily: 'var(--font-display), Georgia, serif',
+                  color: isOpen ? 'var(--accent-primary-hover)' : 'var(--text-heading)',
+                }}
+              >
+                {item.title}
               </span>
               <span
                 aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-transform duration-200"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-transform duration-200"
                 style={{
-                  borderColor: isOpen ? accent : 'var(--border-strong)',
-                  backgroundColor: isOpen ? accent : 'var(--surface-card)',
-                  color:
-                    isOpen && accent === 'var(--color-ochre)'
-                      ? 'var(--color-oxblood)'
-                      : isOpen
-                        ? 'var(--button-primary-text)'
-                        : 'var(--text-heading)',
+                  borderColor: isOpen ? 'var(--accent-primary)' : 'var(--border-strong)',
+                  backgroundColor: isOpen ? 'var(--accent-primary)' : 'transparent',
+                  color: isOpen ? 'var(--button-primary-text)' : 'var(--text-heading)',
                   transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
                 }}
               >
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
                   <path
-                    d="M8 3.25V12.75M3.25 8H12.75"
+                    d="M8 2.75V13.25M2.75 8H13.25"
                     stroke="currentColor"
-                    strokeWidth="1.6"
+                    strokeWidth="1.4"
                     strokeLinecap="round"
                   />
                 </svg>
@@ -254,18 +272,18 @@ export function TactileDisclosure({ items }: TactileDisclosureProps) {
                   initial={prefersReduced ? false : { opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="px-5 pb-6 pl-11 pr-8 md:px-6 md:pl-12"
+                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                  className="pb-7 pr-8 md:pr-14"
                 >
                   <p
-                    className="prose-measure text-base leading-relaxed"
+                    className="prose-measure text-base leading-[1.78]"
                     style={{ color: 'var(--text-primary)' }}
                   >
                     {item.summary}
                   </p>
                   {item.detail && (
                     <p
-                      className="prose-measure mt-2 text-sm leading-relaxed"
+                      className="prose-measure mt-2.5 text-sm leading-relaxed"
                       style={{ color: 'var(--text-secondary)' }}
                     >
                       {item.detail}
@@ -274,7 +292,7 @@ export function TactileDisclosure({ items }: TactileDisclosureProps) {
                 </motion.div>
               )}
             </AnimatePresence>
-          </motion.div>
+          </div>
         );
       })}
     </div>
@@ -284,9 +302,10 @@ export function TactileDisclosure({ items }: TactileDisclosureProps) {
 interface TactileLinkButtonProps {
   href: string;
   children: React.ReactNode;
-  variant?: 'primary' | 'secondary' | 'ochre' | 'on-dark' | 'on-dark-outline';
+  variant?: 'primary' | 'secondary' | 'gold' | 'ochre' | 'on-dark' | 'on-dark-outline';
   external?: boolean;
   className?: string;
+  onClick?: () => void;
 }
 
 export function TactileLinkButton({
@@ -295,55 +314,97 @@ export function TactileLinkButton({
   variant = 'primary',
   external = false,
   className = '',
+  onClick,
 }: TactileLinkButtonProps) {
+  const prefersReduced = useReducedMotion();
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const springX = useSpring(x, { stiffness: 260, damping: 20 });
+  const springY = useSpring(y, { stiffness: 260, damping: 20 });
+
+  function handleMouseMove(e: React.MouseEvent<HTMLSpanElement>) {
+    if (prefersReduced || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
+    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.2;
+    x.set(Math.max(-7, Math.min(7, dx)));
+    y.set(Math.max(-5, Math.min(5, dy)));
+  }
+
+  function handleMouseLeave() {
+    x.set(0);
+    y.set(0);
+  }
+
   const baseClass =
-    'inline-flex min-h-[46px] items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.97]';
+    'inline-flex min-h-[48px] items-center justify-center rounded-md px-6 py-3 text-sm font-semibold tracking-tight transition-colors duration-200';
 
   const variantStyles: Record<NonNullable<TactileLinkButtonProps['variant']>, React.CSSProperties> = {
     primary: {
       backgroundColor: 'var(--button-primary-bg)',
       color: 'var(--button-primary-text)',
-      boxShadow: 'var(--shadow-subtle)',
     },
     secondary: {
-      backgroundColor: 'var(--surface-card)',
+      backgroundColor: 'transparent',
       color: 'var(--text-heading)',
       border: '1px solid var(--border-strong)',
     },
+    gold: {
+      backgroundColor: 'var(--color-gold)',
+      color: 'var(--color-forest)',
+    },
     ochre: {
-      backgroundColor: 'var(--color-ochre)',
-      color: 'var(--color-oxblood)',
-      boxShadow: 'var(--shadow-subtle)',
+      backgroundColor: 'var(--color-gold)',
+      color: 'var(--color-forest)',
     },
     'on-dark': {
-      backgroundColor: 'var(--color-ochre)',
-      color: 'var(--color-oxblood)',
-      boxShadow: 'var(--shadow-subtle)',
+      backgroundColor: 'var(--color-gold)',
+      color: 'var(--color-forest)',
     },
     'on-dark-outline': {
-      backgroundColor: 'transparent',
+      backgroundColor: 'var(--surface-dark-pill)',
       color: 'var(--text-on-dark)',
-      border: '1px solid var(--border-on-dark)',
+      border: '1px solid var(--border-on-dark-strong)',
     },
   };
 
-  if (external) {
-    return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${baseClass} ${className}`}
-        style={variantStyles[variant]}
-      >
-        {children}
-      </a>
-    );
+  const inner = external ? (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onClick}
+      className={`${baseClass} hover:brightness-95 ${className}`}
+      style={variantStyles[variant]}
+    >
+      {children}
+    </a>
+  ) : (
+    <Link
+      href={href}
+      onClick={onClick}
+      className={`${baseClass} hover:brightness-95 ${className}`}
+      style={variantStyles[variant]}
+    >
+      {children}
+    </Link>
+  );
+
+  if (prefersReduced) {
+    return <span className="inline-block">{inner}</span>;
   }
 
   return (
-    <Link href={href} className={`${baseClass} ${className}`} style={variantStyles[variant]}>
-      {children}
-    </Link>
+    <motion.span
+      ref={ref}
+      style={{ x: springX, y: springY }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      whileTap={{ scale: 0.975 }}
+      className="inline-block"
+    >
+      {inner}
+    </motion.span>
   );
 }
